@@ -1,8 +1,8 @@
 {
-  "name": "Protagonist Walkthrough P5R",
-  "short_name": "P5R Walk",
-  "description": "Jadwal harian, Pentagon Social Stats, dan 23 Confidant bergaya Persona 5 Royal.",
-  "start_url": "./index.html",
+  "name": "Protagonist Walkthrough: Des 2026 - Jan 2027 (Persona 5 Royal Edition)",
+  "short_name": "DailyQuest",
+  "description": "Jadwal harian, Pentagon Social Stats, dan 23 Confidant bergaya Persona 5 Royal (Des 2026 - Jan 2027).",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -19,7 +19,13 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
