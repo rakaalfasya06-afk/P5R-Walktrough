@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="p5r">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Protagonist Walkthrough: Des 2026 - Jan 2027 (Persona 5 Royal Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Exact P5R Fonts Sheet: Arsenal (Regular Text), Libre Franklin & Archivo Black (HUD/Time/Deadline), + 5 Ransom Fonts for Main Menus -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Arsenal:ital,wght@0,400;0,700;1,400;1,700&family=Arvo:wght@700&family=Fraunces:opsz,wght@9..144,900&family=Libre+Franklin:ital,wght@0,700;0,900;1,900&family=Montserrat:wght@900&display=swap" rel="stylesheet" />
+  <style>
+    /* === THEME TOKENS (P5R, P4G, P3R) === */
+    :root, html[data-theme="p5r"] {
+      --bg: #0b0b0d;
+      --bg-pattern: rgba(230, 0, 18, 0.16);
+      --card: #141419;
+      --card-alt: #1e1e26;
+      --ink: #f8f8f8;
+      --muted: #b4b4c0;
+      --accent: #e60012;
+      --accent-2: #ffe600;
+      --accent-text: #ffffff;
+      --border: #ffffff;
+      --font-body: 'Arsenal', sans-serif;
+      --font-hud: 'Libre Franklin', 'Archivo Black', sans-serif;
+      --font-display: 'Archivo Black', sans-serif;
+      --r1: 'Times New Roman', serif;
+      --r2: 'Fraunces', serif;
+      --r3: 'Montserrat', sans-serif;
+      --r4: 'Arvo', serif;
+      --r5: 'Archivo Black', sans-serif;
+    }
+
+    html[data-theme="p4g"] {
+      --bg: #171407;
+      --bg-pattern: rgba(255, 209, 0, 0.14);
+      --card: #221d0c;
+      --card-alt: #2e2812;
+      --ink: #fffbe6;
+      --muted: #d9cb8c;
+      --accent: #ffd100;
+      --accent-2: #ff8c00;
+      --accent-text: #141414;
+      --border: #ffd100;
+    }
+
+    html[data-theme="p3r"] {
+      --bg: #061224;
+      --bg-pattern: rgba(0, 168, 255, 0.16);
+      --card: #0b1f3b;
+      --card-alt: #112b50;
+      --ink: #edf7ff;
+      --muted: #8fc2e8;
+      --accent: #00a8ff;
+      --accent-2: #7ce8ff;
+      --accent-text: #041020;
+      --border: #66ccff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      background-color: var(--bg);
+      background-image: repeating-linear-gradient(
+        -20deg,
+        transparent 0px,
+        transparent 28px,
+        var(--bg-pattern) 28px,
+        var(--bg-pattern) 32px
+      );
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      overflow-x: hidden;
+    }
+
+    .p5-text {
+      font-family: var(--font-body);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.32;
+    }
+
+    /* === RANSOM CUT-OUT LETTERING (MAIN MENUS) === */
+    .ransom {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .ransom span {
+      display: inline-block;
+      padding: 2px 5px;
+      font-weight: 900;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .ransom .r1 { font-family: var(--r1); transform: rotate(-6deg) translateY(-1px); background: #fff; color: #000; }
+    .ransom .r2 { font-family: var(--r2); transform: rotate(4deg) translateY(1px); background: #000; color: #fff; border: 1.5px solid #fff; }
+    .ransom .r3 { font-family: var(--r3); transform: rotate(-3deg); background: var(--accent); color: var(--accent-text); border: 1.5px solid #000; }
+    .ransom .r4 { font-family: var(--r4); transform: rotate(5deg) translateY(-1px); background: #000; color: #fff; }
+    .ransom .r5 { font-family: var(--r5); transform: rotate(-4deg) translateY(1px); background: #fff; color: #000; border: 1.5px solid #000; }
+    .ransom .sp { width: 8px; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0; }
+
+    /* === ANIMATED TITLE / LOGIN BOOT SCREEN === */
+    #boot-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background-color: #0b0b0d;
+      background-image: repeating-linear-gradient(-28deg, #e60012 0px, #e60012 24px, #111115 24px, #111115 58px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow: hidden;
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+    #boot-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.35), rgba(0,0,0,0.88));
+      pointer-events: none;
+    }
+    #boot-overlay.slash-out {
+      opacity: 0;
+      transform: scale(1.12) rotate(-6deg) translateX(110%);
+      pointer-events: none;
+    }
+    .boot-slash-bar {
+      position: absolute;
+      width: 160%;
+      height: 20px;
+      background: #fff;
+      box-shadow: 0 0 28px #e60012;
+      transform: rotate(-18deg) scaleX(0);
+      opacity: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    #boot-overlay.slash-out .boot-slash-bar {
+      animation: slashSweep 0.45s ease-out forwards;
+    }
+    @keyframes slashSweep {
+      0% { transform: rotate(-18deg) scaleX(0); opacity: 1; }
+      55% { transform: rotate(-18deg) scaleX(1.1); opacity: 1; }
+      100% { transform: rotate(-18deg) scaleX(1.2); opacity: 0; }
+    }
+    .boot-content {
+      position: relative;
+      z-index: 5;
+      max-width: 460px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .boot-badge {
+      background: #000;
+      color: #ffe600;
+      border: 2.5px solid #fff;
+      padding: 4px 14px;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      transform: skewX(-12deg) rotate(-2deg);
+      box-shadow: 4px 4px 0 #e60012;
+    }
+    .boot-title {
+      font-size: clamp(20px, 5.5vw, 32px);
+      justify-content: center;
+      animation: floatTitle 2.8s ease-in-out infinite;
+    }
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-6px) rotate(1deg); }
+    }
+    .boot-subtitle {
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: #fff;
+      background: rgba(0,0,0,0.85);
+      border-left: 4px solid #e60012;
+      border-right: 4px solid #e60012;
+      padding: 6px 14px;
+      transform: skewX(-8deg);
+    }
+    #boot-start-btn {
+      margin-top: 8px;
+      background: #e60012;
+      color: #fff;
+      border: 3px solid #fff;
+      box-shadow: 6px 6px 0 #000;
+      padding: 14px 30px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transform: skewX(-12deg) rotate(-2deg);
+      cursor: pointer;
+    }
+    #boot-start-btn:active {
+      transform: skewX(-12deg) rotate(-2deg) translate(3px, 3px);
+      box-shadow: 2px 2px 0 #000;
+    }
+    .boot-note {
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      color: #e5e5ef;
+      background: rgba(0,0,0,0.7);
+      padding: 4px 10px;
+    }
+
+    /* === MAIN APP CONTAINER & P5R HUD === */
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 10px 12px 24px;
+    }
+    .hud-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, var(--bg) 88%, transparent 100%);
+      padding-bottom: 8px;
+      margin-bottom: 4px;
+    }
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      background: #0d0d10;
+      border: 3px solid var(--border);
+      box-shadow: 5px 5px 0 var(--accent);
+      padding: 9px 12px;
+      transform: skewX(-4deg);
+    }
+    .hud-top > * { transform: skewX(4deg); }
+    .hud-left { display: flex; align-items: center; gap: 10px; }
+    .date-stack {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: #fff;
+      text-shadow: 3px 3px 0 #000;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+    .date-stack .slash { font-size: 24px; color: var(--accent); transform: rotate(12deg); display: inline-block; }
+    .date-stack .dd { font-size: 34px; color: var(--accent-2); }
+    .hud-meta { display: flex; flex-direction: column; gap: 4px; }
+    .day-pill {
+      display: inline-block;
+      background: #fff;
+      color: #000;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 11px;
+      padding: 2px 7px;
+      letter-spacing: 0.05em;
+      transform: rotate(-2deg);
+      box-shadow: 2px 2px 0 var(--accent);
+      width: fit-content;
+    }
+    .time-slot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 11px;
+      padding: 2px 8px;
+      transform: skewX(-8deg);
+      animation: pulseBadge 2s infinite ease-in-out;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.2); }
+    }
+    .hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .clock-live { font-family: var(--font-hud); font-weight: 900; font-size: 14px; color: #fff; letter-spacing: 0.04em; }
+    .weather-btn {
+      background: var(--card-alt);
+      border: 2px solid var(--border);
+      color: #fff;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 10.5px;
+      padding: 3px 8px;
+      cursor: pointer;
+      transform: rotate(2deg);
+    }
+
+    .deadline-bar {
+      margin-top: 7px;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 2.5px solid #000;
+      box-shadow: 4px 4px 0 #000;
+      padding: 5px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transform: skewX(-6deg);
+    }
+    .deadline-bar > * { transform: skewX(6deg); }
+    .deadline-label {
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 11px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .deadline-days {
+      font-family: var(--font-display);
+      font-size: 14px;
+      background: #000;
+      color: #ffe600;
+      padding: 1px 8px;
+      transform: rotate(-3deg);
+      border: 1.5px solid #fff;
+      flex-shrink: 0;
+    }
+
+    /* === BGM BAR === */
+    .bgm-bar {
+      margin-top: 7px;
+      background: #121217;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0 #000;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .bgm-left { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .bgm-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1.5px solid #000;
+      padding: 3px 7px;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 10px;
+      cursor: pointer;
+      transform: skewX(-6deg);
+    }
+    .bgm-btn.muted { background: #33333d; color: #ccc; }
+    .bgm-select {
+      background: #000;
+      color: #fff;
+      border: 1.5px solid var(--border);
+      font-family: var(--font-hud);
+      font-weight: 700;
+      font-size: 10px;
+      padding: 3px 4px;
+      max-width: 145px;
+    }
+    .bgm-vol-wrap { display: flex; align-items: center; gap: 4px; }
+    .bgm-vol { width: 64px; accent-color: var(--accent); cursor: pointer; }
+
+    /* === SKIN SWITCHER === */
+    .skin-row { display: flex; gap: 6px; margin-top: 7px; }
+    .skin-btn {
+      flex: 1;
+      background: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      padding: 5px 4px;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 10px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transform: skewX(-8deg);
+      box-shadow: 2px 2px 0 #000;
+    }
+    .skin-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: #000;
+    }
+
+    /* === PANELS, BUTTONS, INPUTS === */
+    .panel {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      box-shadow: 5px 5px 0 #000;
+      padding: 12px;
+      margin-bottom: 12px;
+      animation: slideIn 0.22s ease both;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      border-bottom: 2px dashed rgba(255,255,255,0.2);
+      padding-bottom: 6px;
+    }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 2px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      padding: 7px 11px;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transform: skewX(-6deg);
+    }
+    .btn:active { transform: skewX(-6deg) translate(2px, 2px); box-shadow: 1px 1px 0 #000; }
+    .btn-dark { background: #1f1f26; color: #fff; border-color: var(--border); }
+
+    .route-switch { display: flex; gap: 6px; margin-bottom: 10px; }
+    .route-btn {
+      flex: 1;
+      padding: 7px 6px;
+      background: var(--card-alt);
+      color: var(--muted);
+      border: 2px solid rgba(255,255,255,0.25);
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 11.5px;
+      cursor: pointer;
+      transform: skewX(-6deg);
+    }
+    .route-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: #fff;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .prog-track {
+      height: 10px;
+      background: #000;
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      margin-top: 6px;
+      transform: skewX(-8deg);
+    }
+    .prog-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* === TASKS & INTEGRATED CONFIDANT SLOT === */
+    .task-list { display: flex; flex-direction: column; gap: 7px; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-alt);
+      border: 2px solid rgba(255,255,255,0.25);
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .task-item:active { transform: scale(0.985) skewX(-2deg); }
+    .task-item.done { border-color: var(--accent); opacity: 0.72; }
+    .task-check {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border: 2.5px solid #fff;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--accent);
+      transform: rotate(-4deg);
+    }
+    .task-item.done .task-check {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: #fff;
+    }
+    .task-body { flex: 1; min-width: 0; }
+    .task-title {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+    .task-item.done .task-title { text-decoration: line-through; }
+    .task-meta {
+      font-family: var(--font-hud);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .stat-tag {
+      background: #000;
+      color: var(--accent-2);
+      border: 1px solid var(--accent);
+      padding: 0 5px;
+      font-weight: 900;
+    }
+    .clear-stamp {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 6px;
+      transform: rotate(-8deg);
+      border: 1.5px solid #fff;
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .hangout-card {
+      background: linear-gradient(125deg, #1b0a0e 0%, #0e0e13 70%);
+      border: 2.5px solid var(--accent);
+      box-shadow: 4px 4px 0 #000;
+      padding: 10px;
+      margin-bottom: 8px;
+      transform: skewX(-2deg);
+    }
+    .hangout-card > * { transform: skewX(2deg); }
+
+    input[type="text"], input[type="time"], input[type="date"], textarea.p5-input, select.p5-input, input[type="number"].p5-input {
+      background: #0c0c10;
+      color: #fff;
+      border: 2px solid var(--border);
+      padding: 7px 9px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      width: 100%;
+    }
+    .add-row { display: flex; gap: 6px; margin-top: 8px; }
+    .chip-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .chip {
+      background: var(--card-alt);
+      color: var(--muted);
+      border: 1.5px solid rgba(255,255,255,0.25);
+      padding: 4px 8px;
+      font-family: var(--font-hud);
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      transform: skewX(-6deg);
+    }
+    .chip.active { background: var(--accent); color: var(--accent-text); border-color: #fff; }
+
+    /* === STATS RADAR & STARS === */
+    .radar-wrap { display: flex; justify-content: center; padding: 6px 0; }
+    .stat-card {
+      background: var(--card-alt);
+      border-left: 5px solid var(--accent);
+      padding: 8px 10px;
+      margin-bottom: 7px;
+    }
+    .stat-rank-name {
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-style: italic;
+      color: var(--accent-2);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .stat-stars {
+      display: inline-flex;
+      gap: 2px;
+      font-size: 15px;
+      line-height: 1;
+      margin-top: 4px;
+      color: var(--accent-2);
+      text-shadow: 1.5px 1.5px 0 #000;
+    }
+    .stat-stars .st-empty { color: rgba(255,255,255,0.22); text-shadow: none; }
+
+    /* === CONFIDANT CARDS (P5R HALFTONE NOIR STYLE) === */
+    .conf-card {
+      position: relative;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      background-color: #16161d;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(128deg, rgba(230,0,18,0.22) 0%, transparent 45%);
+      background-size: 8px 8px, 100% 100%;
+      border: 2.5px solid var(--border);
+      border-left: 6px solid var(--accent);
+      box-shadow: 5px 5px 0 #000;
+      padding: 10px;
+      margin-bottom: 11px;
+      transform: skewX(-2deg);
+    }
+    .conf-card > * { transform: skewX(2deg); }
+
+    .conf-portrait-box {
+      position: relative;
+      width: 86px;
+      height: 102px;
+      flex-shrink: 0;
+      background: #0a0a0e;
+      border: 2.5px solid #fff;
+      box-shadow: 4px 4px 0 var(--accent);
+      overflow: hidden;
+      transform: rotate(-2deg);
+    }
+    .conf-portrait-box svg,
+    .conf-portrait-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .conf-portrait-tag {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.88);
+      color: var(--accent-2);
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      text-align: center;
+      padding: 1px 2px;
+      border-top: 1.5px solid var(--accent);
+    }
+
+    .conf-main { flex: 1; min-width: 0; }
+    .conf-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .conf-arcana {
+      display: inline-block;
+      background: #000;
+      color: var(--accent-2);
+      border: 1.5px solid var(--accent);
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 9.5px;
+      padding: 1px 6px;
+      transform: skewX(-8deg);
+      margin-bottom: 3px;
+    }
+    .conf-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+    .conf-rank-badge {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1.5px solid #fff;
+      font-family: var(--font-display);
+      font-size: 10px;
+      padding: 2px 6px;
+      transform: rotate(-3deg);
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .conf-stars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      font-size: 14px;
+      color: var(--accent-2);
+      margin: 4px 0 3px;
+      text-shadow: 1.5px 1.5px 0 #000;
+    }
+    .conf-stars .st-empty { color: rgba(255,255,255,0.22); text-shadow: none; }
+    .conf-bg-box {
+      background: #09090c;
+      color: #f6f6f6;
+      border: 2px solid #fff;
+      border-left: 4px solid var(--accent);
+      box-shadow: 3px 3px 0 #000;
+      padding: 6px 9px;
+      margin: 5px 0 6px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 12.5px;
+      line-height: 1.32;
+      transform: skewX(-4deg);
+    }
+    .conf-bg-box > span { display: block; transform: skewX(4deg); }
+    .conf-bg-label {
+      display: inline-block;
+      background: #fff;
+      color: #000;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      padding: 0 5px;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+    .conf-note { font-family: var(--font-body); font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+    .conf-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+    .conf-actions .btn { padding: 4px 7px; font-size: 10px; }
+
+    /* === MODAL === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card);
+      border: 3px solid var(--border);
+      box-shadow: 6px 6px 0 var(--accent);
+      padding: 14px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 10.5px;
+      color: var(--accent-2);
+      margin: 8px 0 4px;
+      text-transform: uppercase;
+    }
+    .portrait-preview-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--card-alt);
+      border: 2px solid rgba(255,255,255,0.2);
+      padding: 8px;
+      margin-top: 6px;
+    }
+    .portrait-preview-frame {
+      width: 78px;
+      height: 92px;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 3px 3px 0 var(--accent);
+      overflow: hidden;
+      background: #0a0a0e;
+    }
+    .portrait-preview-frame svg, .portrait-preview-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* === BOTTOM NAV === */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: #08080a;
+      border-top: 3px solid var(--accent);
+      padding: 7px 6px 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .nav-btn {
+      background: #17171d;
+      color: #d4d4dc;
+      border: 2px solid rgba(255,255,255,0.28);
+      padding: 7px 1px;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transform: skewX(-8deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: #fff;
+    }
+
+    /* === TOAST === */
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) skewX(-8deg);
+      background: #000;
+      color: #fff;
+      border: 3px solid var(--accent);
+      box-shadow: 5px 5px 0 var(--accent);
+      padding: 10px 16px;
+      z-index: 999;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-size: 13px;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+
+    /* === FULL-SCREEN RANK UP / LEVEL UP OVERLAY === */
+    #rankup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background-color: rgba(8, 8, 12, 0.93);
+      background-image: repeating-linear-gradient(-24deg, var(--accent) 0px, var(--accent) 18px, transparent 18px, transparent 54px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    #rankup-overlay.show { display: flex; animation: ruFadeIn 0.2s ease-out both; }
+    @keyframes ruFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .ru-starburst {
+      position: absolute;
+      width: 580px;
+      height: 580px;
+      background: conic-gradient(from 0deg, #fff 0deg 12deg, transparent 12deg 30deg, var(--accent-2) 30deg 42deg, transparent 42deg 60deg, #fff 60deg 72deg, transparent 72deg 90deg, var(--accent) 90deg 102deg, transparent 102deg 120deg, #fff 120deg 132deg, transparent 132deg 150deg, var(--accent-2) 150deg 162deg, transparent 162deg 180deg, #fff 180deg 192deg, transparent 192deg 210deg, var(--accent) 210deg 222deg, transparent 222deg 240deg, #fff 240deg 252deg, transparent 252deg 270deg, var(--accent-2) 270deg 282deg, transparent 282deg 300deg, #fff 300deg 312deg, transparent 312deg 330deg, var(--accent) 330deg 342deg, transparent 342deg 360deg);
+      opacity: 0.16;
+      animation: ruSpin 14s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes ruSpin { to { transform: rotate(360deg); } }
+
+    .ru-slash {
+      position: absolute;
+      width: 150%;
+      height: 22px;
+      background: #fff;
+      box-shadow: 0 0 28px var(--accent);
+      transform: rotate(-16deg) scaleX(0);
+      pointer-events: none;
+    }
+    #rankup-overlay.show .ru-slash { animation: ruSlash 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
+    @keyframes ruSlash {
+      0% { transform: rotate(-16deg) scaleX(0); opacity: 1; }
+      55% { transform: rotate(-16deg) scaleX(1.1); opacity: 1; }
+      100% { transform: rotate(-16deg) scaleX(1.2); opacity: 0; }
+    }
+
+    .ru-card {
+      position: relative;
+      z-index: 5;
+      background: #0d0d12;
+      border: 4px solid #fff;
+      box-shadow: 10px 10px 0 var(--accent), 18px 18px 0 #000;
+      padding: 22px 18px 18px;
+      max-width: 420px;
+      width: 100%;
+      transform: skewX(-8deg) rotate(-2deg) scale(0.75);
+      animation: ruCardPop 0.35s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+    .ru-card > * { transform: skewX(8deg); }
+    @keyframes ruCardPop {
+      0% { transform: skewX(-8deg) rotate(-6deg) scale(0.65); opacity: 0; }
+      100% { transform: skewX(-8deg) rotate(-2deg) scale(1); opacity: 1; }
+    }
+    .ru-headline { justify-content: center; font-size: clamp(22px, 6.5vw, 32px); margin-bottom: 10px; }
+    .ru-arcana {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 2px solid #fff;
+      font-family: var(--font-hud);
+      font-weight: 900;
+      font-style: italic;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 2px 10px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      transform: rotate(-2deg);
+    }
+    .ru-name { font-family: var(--font-display); font-size: 24px; color: #fff; text-shadow: 3px 3px 0 #000; margin-bottom: 4px; }
+    .ru-sub { font-family: var(--font-hud); font-weight: 900; font-style: italic; font-size: 14px; color: var(--accent-2); margin-bottom: 12px; text-transform: uppercase; }
+    .ru-stars { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; font-size: 28px; line-height: 1; margin: 8px 0 12px; }
+    .ru-star { display: inline-block; color: rgba(255,255,255,0.22); }
+    .ru-star.filled { color: var(--accent-2); text-shadow: 2px 2px 0 #000, 0 0 10px rgba(255,230,0,0.7); }
+    .ru-star.newly {
+      color: #fff;
+      text-shadow: 0 0 16px var(--accent-2), 0 0 28px var(--accent), 2px 2px 0 #000;
+      animation: starBurst 0.55s cubic-bezier(0.2, 1.8, 0.3, 1) forwards;
+    }
+    @keyframes starBurst {
+      0% { transform: scale(0.2) rotate(-75deg); opacity: 0; }
+      60% { transform: scale(1.65) rotate(16deg); opacity: 1; color: var(--accent-2); }
+      100% { transform: scale(1.2) rotate(0deg); opacity: 1; color: var(--accent-2); }
+    }
+    .ru-dismiss { font-family: var(--font-hud); font-size: 10.5px; font-weight: 900; letter-spacing: 0.12em; color: rgba(255,255,255,0.68); text-transform: uppercase; margin-top: 6px; }
+    .ru-spark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--accent-2);
+      border: 1.5px solid #000;
+      pointer-events: none;
+      animation: sparkFly 0.8s ease-out forwards;
+    }
+    @keyframes sparkFly {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.1) rotate(180deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FULL-SCREEN RANK UP / LEVEL UP OVERLAY -->
+  <div id="rankup-overlay" role="dialog" aria-modal="true" aria-label="Rank Up Animation">
+    <div class="ru-starburst"></div>
+    <div class="ru-slash"></div>
+    <div id="ruSparks"></div>
+    <div class="ru-card">
+      <div class="ransom ru-headline" id="ruHeadline"></div>
+      <div class="ru-arcana" id="ruArcana">ARCANA</div>
+      <div class="ru-name" id="ruName">KNOWLEDGE</div>
+      <div class="ru-sub" id="ruSub">RANK 1 → RANK 2</div>
+      <div class="ru-stars" id="ruStars"></div>
+      <div class="ru-dismiss">TAP DI MANA SAJA UNTUK LANJUT</div>
+    </div>
+  </div>
+
+  <!-- ANIMATED TITLE / LOGIN BOOT SCREEN -->
+  <div id="boot-overlay">
+    <div class="boot-slash-bar"></div>
+    <div class="boot-content">
+      <div class="boot-badge">★ TAKE YOUR TIME • NO SAVE POINT ★</div>
+      <div class="ransom boot-title">
+        <span class="r1">P</span><span class="r3">H</span><span class="r2">A</span><span class="r5">N</span><span class="r4">T</span><span class="r1">O</span><span class="r3">M</span>
+        <span class="sp"></span>
+        <span class="r2">W</span><span class="r4">A</span><span class="r1">L</span><span class="r3">K</span><span class="r5">T</span><span class="r2">H</span><span class="r4">R</span><span class="r1">O</span><span class="r3">U</span><span class="r5">G</span><span class="r2">H</span>
+      </div>
+      <div class="boot-subtitle">PROTAGONIST WALKTHROUGH • DES 2026 – JAN 2027</div>
+      <button id="boot-start-btn" type="button">PRESS START / MASUK ▶</button>
+      <div class="boot-note">Menekan tombol akan memutar soundtrack <b>Beneath the Mask (Rain)</b></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="app">
+    <!-- P5R HUD TOP HEADER -->
+    <div class="hud-wrap">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="date-stack">
+            <span id="hudMM">12</span><span class="slash">/</span><span class="dd" id="hudDD">31</span>
+          </div>
+          <div class="hud-meta">
+            <div class="day-pill" id="hudDay">THURSDAY • KAMIS</div>
+            <div class="time-slot-pill" id="hudSlot">☀ DAYTIME</div>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="clock-live" id="hudClock">12:00:00</div>
+          <button class="weather-btn" id="weatherBtn" type="button">
+            <span id="weatherIcon">⛅</span> <span id="weatherLabel">BERAWAN</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="deadline-bar">
+        <div class="deadline-label" id="deadlineTitle">DAYS UNTIL • ARC CLEAR</div>
+        <div class="deadline-days" id="deadlineCount">31 DAYS</div>
+      </div>
+
+      <!-- BUILT-IN BGM CONTROLS -->
+      <div class="bgm-bar">
+        <div class="bgm-left">
+          <button class="bgm-btn" id="bgmPlayBtn" type="button">▶ BGM</button>
+          <button class="bgm-btn" id="rainToggleBtn" type="button">🌧️ ON</button>
+          <button class="bgm-btn" id="bgmMuteBtn" type="button">🔊</button>
+          <select class="bgm-select" id="bgmTrackSelect" aria-label="Pilih Soundtrack">
+            <option value="beneath">Beneath the Mask (Rain)</option>
+            <option value="p4g">P4G • Midnight Synth</option>
+            <option value="p3r">P3R • Dark Hour Beat</option>
+            <option value="local" id="localMp3Opt" disabled>MP3 Lokal (Belum Ada)</option>
+          </select>
+        </div>
+        <div class="bgm-vol-wrap">
+          <label class="bgm-btn" style="background:#1f1f26;color:#fff;border-color:var(--border);cursor:pointer;">
+            📂 MP3
+            <input type="file" id="mp3UploadInput" accept="audio/*" class="hidden" />
+          </label>
+          <input type="range" id="bgmVol" class="bgm-vol" min="0" max="1" step="0.05" value="0.35" />
+        </div>
+      </div>
+      <audio id="localAudioEl" loop class="hidden"></audio>
+
+      <!-- 3 THEME SKINS -->
+      <div class="skin-row">
+        <button class="skin-btn active" data-skin="p5r" type="button">P5R • THIEVES</button>
+        <button class="skin-btn" data-skin="p4g" type="button">P4G • MIDNIGHT</button>
+        <button class="skin-btn" data-skin="p3r" type="button">P3R • DARK HOUR</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: HARI INI -->
+    <section id="tab-today">
+      <div class="panel">
+        <div class="panel-title">
+          <div class="ransom"><span class="r1">H</span><span class="r2">A</span><span class="r3">R</span><span class="r4">I</span><span class="sp"></span><span class="r5">I</span><span class="r1">N</span><span class="r3">I</span></div>
+          <input type="date" id="datePicker" style="width:auto;padding:4px 6px;font-size:12px;" />
+        </div>
+        <div class="route-switch">
+          <button class="route-btn active" data-route="A" type="button">RUTE A: NORMAL</button>
+          <button class="route-btn" data-route="B" type="button">RUTE B: LEMBUR</button>
+        </div>
+        <div class="row-between" style="font-size:13px;font-weight:700;">
+          <span class="p5-text">PROGRES HARIAN</span>
+          <span id="todayProgressTxt" style="font-family:var(--font-hud);color:var(--accent-2);">0 / 0</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="todayProgressBar"></div></div>
+      </div>
+
+      <!-- TIMER STRETCHING 3 MENIT -->
+      <div class="panel">
+        <div class="row-between">
+          <div>
+            <div style="font-family:var(--font-hud);font-weight:900;font-size:12.5px;color:var(--accent-2);">TIMER STRETCHING BERDIRI (3 MNT)</div>
+            <div id="timerStep" class="p5-text" style="font-size:13px;color:var(--muted);">1. Leher &amp; Bahu (45 dtk)</div>
+          </div>
+          <div id="timerDisplay" style="font-family:var(--font-display);font-size:24px;color:var(--accent-2);">03:00</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button class="btn" id="timerStart" type="button">MULAI</button>
+          <button class="btn btn-dark" id="timerReset" type="button">RESET</button>
+        </div>
+      </div>
+
+      <!-- INTEGRATED CONFIDANT / HANGOUT SLOT -->
+      <div class="hangout-card">
+        <div class="row-between" style="margin-bottom:6px;">
+          <span style="font-family:var(--font-hud);font-weight:900;font-size:11.5px;color:var(--accent-2);">🃏 SLOT CONFIDANT / HANGOUT HARIAN</span>
+          <span class="stat-tag" id="hangoutStatusBadge">BELUM</span>
+        </div>
+        <div class="p5-text" style="font-size:12.5px;color:#e5e5ef;margin-bottom:7px;">
+          Pilih salah satu dari 23 Confidant. Saat dicentang, <b>Rank otomatis naik +1</b> dan memicu animasi <b>RANK UP!</b>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select id="hangoutSelect" class="p5-input" style="font-size:13px;padding:6px 8px;"></select>
+          <button class="btn" id="hangoutCheckBtn" type="button" style="white-space:nowrap;">✔ TEMUI</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span style="font-family:var(--font-hud);font-weight:900;font-size:12.5px;">DAFTAR MISI HARI INI</span>
+          <span id="activeRouteBadge" style="font-family:var(--font-hud);font-size:11px;color:var(--accent-2);">RUTE A</span>
+        </div>
+        <div class="task-list" id="todayTaskList"></div>
+        <div class="add-row">
+          <input type="text" id="customTaskInput" placeholder="Tambah misi pribadi hari ini..." />
+          <button class="btn" id="addTaskBtn" type="button">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DESEMBER 2026 -->
+    <section id="tab-des" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <div class="ransom"><span class="r3">D</span><span class="r1">E</span><span class="r2">S</span><span class="sp"></span><span class="r4">2</span><span class="r5">0</span><span class="r1">2</span><span class="r3">6</span></div>
+          <span class="p5-text" style="font-size:12px;color:var(--muted);">Buku: Esensialisme</span>
+        </div>
+        <div class="chip-row" data-filter-group="des">
+          <button class="chip active" data-filter="all" type="button">SEMUA</button>
+          <button class="chip" data-filter="todo" type="button">BELUM</button>
+          <button class="chip" data-filter="off" type="button">LIBUR &amp; TRIP</button>
+          <button class="chip" data-filter="ot" type="button">LEMBUR</button>
+        </div>
+        <div class="task-list" id="desList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: JANUARI 2027 -->
+    <section id="tab-jan" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <div class="ransom"><span class="r1">J</span><span class="r3">A</span><span class="r4">N</span><span class="sp"></span><span class="r2">2</span><span class="r5">0</span><span class="r3">2</span><span class="r1">7</span></div>
+          <span class="p5-text" style="font-size:12px;color:var(--muted);">Buku: Art of Learning</span>
+        </div>
+        <div class="chip-row" data-filter-group="jan">
+          <button class="chip active" data-filter="all" type="button">SEMUA</button>
+          <button class="chip" data-filter="todo" type="button">BELUM</button>
+          <button class="chip" data-filter="off" type="button">LIBUR &amp; TRIP</button>
+          <button class="chip" data-filter="ot" type="button">LEMBUR</button>
+        </div>
+        <div class="task-list" id="janList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONFIDANT (23 ARCANA) -->
+    <section id="tab-confidant" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <div class="ransom"><span class="r2">C</span><span class="r1">O</span><span class="r3">N</span><span class="r4">F</span><span class="r5">I</span><span class="r2">D</span><span class="r1">A</span><span class="r3">N</span><span class="r4">T</span></div>
+          <button class="btn" id="addConfBtn" type="button">+ TAMBAH</button>
+        </div>
+        <div class="p5-text" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+          Total: <b id="confTotalCount" style="color:var(--accent-2);">23</b> Arcana • Termasuk 3 karakter perempuan (<b>Aiko</b>, <b>Orang Rumah</b>, <b>Reina</b>).
+        </div>
+        <div id="confidantList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STATS -->
+    <section id="tab-stats" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <div class="ransom"><span class="r2">S</span><span class="r1">T</span><span class="r3">A</span><span class="r5">T</span><span class="r4">S</span></div>
+          <button class="btn" id="testRankUpBtn" type="button" style="padding:4px 8px;font-size:10px;">TES ANIMASI</button>
+        </div>
+        <div class="radar-wrap">
+          <svg id="radarSvg" width="300" height="270" viewBox="0 0 300 270"></svg>
+        </div>
+        <div id="statDetails"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span style="font-family:var(--font-hud);font-weight:900;font-size:12.5px;">GAME &amp; BUKU TRACKER</span></div>
+        <div class="task-list" id="mediaList"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span style="font-family:var(--font-hud);font-weight:900;font-size:12.5px;">BACKUP PROGRES (JSON)</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="exportBtn" type="button">EXPORT JSON</button>
+          <label class="btn btn-dark" style="cursor:pointer;">IMPORT JSON <input type="file" id="importInput" accept=".json" class="hidden" /></label>
+          <button class="btn btn-dark" id="resetAllBtn" type="button">RESET SEMUA</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ALARM -->
+    <section id="tab-alarm" class="hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <div class="ransom"><span class="r3">A</span><span class="r2">L</span><span class="r1">A</span><span class="r5">R</span><span class="r4">M</span></div>
+          <button class="btn" id="testAlarmBtn" type="button">TES BUNYI</button>
+        </div>
+        <p class="p5-text" style="font-size:13px;color:var(--muted);margin:0 0 10px;">Pengingat otomatis aktif setiap detik saat halaman ini terbuka.</p>
+        <button class="btn btn-dark" id="notifPermBtn" type="button" style="width:100%;">AKTIFKAN NOTIFIKASI BROWSER</button>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><span style="font-family:var(--font-hud);font-weight:900;font-size:12.5px;">JADWAL ALARM HARIAN</span></div>
+        <div class="task-list" id="alarmList"></div>
+        <div class="add-row">
+          <input type="time" id="alarmTime" style="width:120px;flex-shrink:0;" />
+          <input type="text" id="alarmLabel" placeholder="Label pengingat..." />
+          <button class="btn" id="addAlarmBtn" type="button">+</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONFIDANT ADD / EDIT MODAL -->
+  <div id="confModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="panel-title">
+        <span id="confModalTitle" style="font-family:var(--font-display);font-size:15px;">TAMBAH CONFIDANT</span>
+        <button class="btn btn-dark" id="confModalClose" type="button" style="padding:3px 8px;font-size:11px;">✕</button>
+      </div>
+
+      <div class="portrait-preview-row">
+        <div class="portrait-preview-frame" id="confPortraitPreview"></div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-family:var(--font-hud);font-weight:900;font-size:10.5px;color:var(--accent-2);">PORTRAIT NOIR ANIME</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;">
+            <label class="btn" style="padding:4px 7px;font-size:10px;cursor:pointer;">
+              UPLOAD FOTO
+              <input type="file" id="confAvatarInput" accept="image/*" class="hidden" />
+            </label>
+            <button class="btn btn-dark" id="confResetAvatarBtn" type="button" style="padding:4px 7px;font-size:10px;">RESET ANIME</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="field-label" for="confNameInput">Nama</label>
+      <input type="text" id="confNameInput" placeholder="Contoh: Aiko / Teman Kerja" />
+
+      <label class="field-label" for="confArcanaInput">Arcana (0 Fool – XXII Faith/Councillor)</label>
+      <select id="confArcanaInput" class="p5-input"></select>
+
+      <label class="field-label" for="confStyleInput">Gaya Wajah Anime</label>
+      <select id="confStyleInput" class="p5-input">
+        <option value="auto">Otomatis (Sesuai Arcana)</option>
+        <option value="cat">Aiko / Neko Noir</option>
+        <option value="mentor">Mentor / Hierophant</option>
+        <option value="rogue">Phantom Rogue</option>
+        <option value="scholar">Scholar / Priestess</option>
+        <option value="rider">Rider / Chariot</option>
+        <option value="starlight">Starlight / Lovers</option>
+      </select>
+
+      <label class="field-label" for="confRankInput">Rank (1 – 10)</label>
+      <input type="number" id="confRankInput" class="p5-input" min="1" max="10" value="1" />
+
+      <label class="field-label" for="confBgInput">Background / Deskripsi</label>
+      <textarea id="confBgInput" class="p5-input" rows="3" placeholder="Cerita singkat latar belakang Confidant..."></textarea>
+
+      <label class="field-label" for="confNoteInput">Catatan / Benefit / Ability</label>
+      <textarea id="confNoteInput" class="p5-input" rows="2" placeholder="Contoh: +Understanding saat pulang kerja..."></textarea>
+
+      <div style="display:flex;gap:8px;margin-top:12px;">
+        <button class="btn" id="confSaveBtn" type="button" style="flex:1;">SIMPAN</button>
+        <button class="btn btn-dark" id="confCancelBtn" type="button">BATAL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (6 TABS) -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="today" type="button"><span>⚡</span><span>HARI</span></button>
+      <button class="nav-btn" data-tab="des" type="button"><span>📅</span><span>DES</span></button>
+      <button class="nav-btn" data-tab="jan" type="button"><span>🔥</span><span>JAN</span></button>
+      <button class="nav-btn" data-tab="stats" type="button"><span>★</span><span>STATS</span></button>
+      <button class="nav-btn" data-tab="confidant" type="button"><span>🃏</span><span>CONF</span></button>
+      <button class="nav-btn" data-tab="alarm" type="button"><span>🔔</span><span>ALARM</span></button>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'persona_walkthrough_p5r_23conf_v4';
+
+    const STAT_META = {
+      knowledge: { label: 'KNOWLEDGE', ranks: ['Oblivious', 'Learned', 'Scholarly', 'Encyclopedic', 'Erudite'], hint: 'Puzzle catur, AnkiDroid 15 mnt, baca buku' },
+      courage: { label: 'GUTS / COURAGE', ranks: ['Timid', 'Bold', 'Staunch', 'Dauntless', 'Lionhearted'], hint: 'Mandi dingin, Caffeine Reset, lembur, Solo Trip' },
+      proficiency: { label: 'PROFICIENCY', ranks: ['Bumbling', 'Decent', 'Skilled', 'Masterful', 'Transcendent'], hint: 'Rawat Beat Street, Google Sheets, rapikan file HP' },
+      kindness: { label: 'KINDNESS', ranks: ['Inoffensive', 'Considerate', 'Empathetic', 'Selfless', 'Saintly'], hint: 'Rawat Aiko, bereskan piring sendiri, sabar di jalan' },
+      charm: { label: 'CHARM', ranks: ['Existent', 'Head-turning', 'Suave', 'Charismatic', 'Debonair'], hint: 'Sunscreen, postur tegap, sapa ramah' }
+    };
+
+    const DEADLINES = [
+      { date: '2026-12-27', title: 'SOLO TRIP: PESISIR PESAWARAN' },
+      { date: '2026-12-31', title: 'FINAL BOSS 2026 CLOSING' },
+      { date: '2027-01-24', title: 'SOLO TRIP: PANTAI MARINA' },
+      { date: '2027-01-31', title: 'ARC CLEAR: JANUARI 2027' }
+    ];
+
+    const WEATHERS = [
+      { icon: '⛅', label: 'BERAWAN' },
+      { icon: '☀️', label: 'CERAH' },
+      { icon: '🌧️', label: 'HUJAN' }
+    ];
+
+    const DAILY_TEMPLATES = {
+      A: [
+        { id: 'am-water', title: 'Minum 1 gelas besar air putih & mandi air dingin', slot: 'EARLY MORNING', stat: 'courage', pts: 10 },
+        { id: 'am-groom', title: 'Cuci muka, pakai sunscreen & sarapan', slot: 'EARLY MORNING', stat: 'charm', pts: 10 },
+        { id: 'am-coffee', title: '1x Americano (wajib sebelum jam 09:00)', slot: 'EARLY MORNING', stat: 'courage', pts: 5 },
+        { id: 'am-bike', title: 'Cek ban & oli Honda Beat Street', slot: 'EARLY MORNING', stat: 'proficiency', pts: 8 },
+        { id: 'am-chess', title: '1 puzzle catur cepat', slot: 'EARLY MORNING', stat: 'knowledge', pts: 8 },
+        { id: 'day-work', title: 'Eksekusi kerja utama + jaga postur tegap & sapa jelas', slot: 'DAYTIME', stat: 'charm', pts: 10 },
+        { id: 'day-stoic', title: 'Tahan emosi Stoik saat macet / cuaca buruk', slot: 'DAYTIME', stat: 'kindness', pts: 10 },
+        { id: 'eve-stretch', title: 'Mandi sore & peregangan berdiri 3 menit', slot: 'EVENING', stat: 'courage', pts: 6 },
+        { id: 'eve-plate', title: 'Makan malam & bereskan piring sendiri', slot: 'EVENING', stat: 'kindness', pts: 8 },
+        { id: 'eve-aiko', title: 'Elus & main bareng Aiko dengan sabar', slot: 'EVENING', stat: 'kindness', pts: 10 },
+        { id: 'ln-sheet', title: 'Catat pengeluaran hari ini di Google Sheets', slot: 'LATE NIGHT', stat: 'proficiency', pts: 10 },
+        { id: 'ln-anki', title: 'AnkiDroid 15 menit (active recall)', slot: 'LATE NIGHT', stat: 'knowledge', pts: 10 },
+        { id: 'ln-book', title: 'Baca buku 15 halaman', slot: 'LATE NIGHT', stat: 'knowledge', pts: 10 },
+        { id: 'ln-game', title: 'Game Slot: Danganronpa / P4Arena / DMC (max 45 mnt)', slot: 'LATE NIGHT', stat: 'proficiency', pts: 6 },
+        { id: 'ln-sleep', title: '22:15 layar HP mati • 22:30 tidur wajib', slot: 'SAVE & REST', stat: 'courage', pts: 8 }
+      ],
+      B: [
+        { id: 'b-am', title: 'Mandi air dingin, sunscreen & 1x Americano pagi', slot: 'EARLY MORNING', stat: 'courage', pts: 10 },
+        { id: 'b-water', title: 'Siapkan air minum ekstra untuk di jalan', slot: 'EARLY MORNING', stat: 'proficiency', pts: 6 },
+        { id: 'b-work', title: 'Ritme kerja stabil & tetap tenang saat target padat', slot: 'DAYTIME', stat: 'kindness', pts: 10 },
+        { id: 'b-ot', title: 'Overtime Wave selesai (17:00 – 20:00)', slot: 'EVENING', stat: 'courage', pts: 15 },
+        { id: 'b-stretch', title: 'Peregangan berdiri leher & pinggang 3 menit', slot: 'LATE NIGHT', stat: 'proficiency', pts: 6 },
+        { id: 'b-aiko', title: 'Mandi air hangat, makan malam & elus Aiko 5 mnt', slot: 'LATE NIGHT', stat: 'kindness', pts: 10 },
+        { id: 'b-sleep', title: 'Skip game action • 22:00 tidur lebih awal', slot: 'SAVE & REST', stat: 'courage', pts: 12 }
+      ]
+    };
+
+    const DES_ITEMS = [
+      { id: 'd1', date: '1–5 Des', type: 'normal', title: 'Rute A: Esensialisme Bab 1–5 & buat 3 tab Google Sheets', stat: 'knowledge', pts: 15 },
+      { id: 'd2', date: '6 Des', type: 'off', title: 'LIBUR #1: Servis/oli Beat Street (29/33 psi), rapikan kamar & rumus Sheets', stat: 'proficiency', pts: 20 },
+      { id: 'd3', date: '6 Des', type: 'off', title: 'LIBUR #1: Sisir bulu Aiko & main Five Hearts Under Roof (1–2 jam)', stat: 'kindness', pts: 12 },
+      { id: 'd4', date: '7–10 Des', type: 'normal', title: 'Rute A: Esensialisme Bab 6–10 + 1 hari Caffeine Reset', stat: 'courage', pts: 15 },
+      { id: 'd5', date: '11–14 Des', type: 'ot', title: 'LEMBUR WAVE 1: Jalankan Rute B & tidur jam 22:00', stat: 'courage', pts: 20 },
+      { id: 'd6', date: '15–21 Des', type: 'normal', title: 'Rute A: Esensialisme Bab 11–15, hapus notifikasi HP & Kindness Event', stat: 'kindness', pts: 15 },
+      { id: 'd7', date: '22–24 Des', type: 'ot', title: 'LEMBUR WAVE 2: Arus jelang Natal & Recovery Mode tiap malam', stat: 'courage', pts: 18 },
+      { id: 'd8', date: '25–26 Des', type: 'normal', title: 'Rute A: Tamatkan Esensialisme & H-1 Solo Trip Checklist', stat: 'proficiency', pts: 18 },
+      { id: 'd9', date: '27 Des', type: 'off', title: 'LIBUR #2 SOLO TRIP: Muncak Tirtayasa & Pantai Sari Ringgung (pulang max 13:30)', stat: 'courage', pts: 25 },
+      { id: 'd10', date: '27 Des', type: 'off', title: 'LIBUR #2: Tamatkan Five Hearts Under Roof malam hari', stat: 'charm', pts: 15 },
+      { id: 'd11', date: '28–29 Des', type: 'normal', title: 'Rute A: Kumpulkan tenaga untuk penutupan tahun', stat: 'kindness', pts: 10 },
+      { id: 'd12', date: '30–31 Des', type: 'ot', title: 'FINAL BOSS 2026: Lembur tutup tahun & dilarang begadang (tidur 22:00)', stat: 'courage', pts: 25 }
+    ];
+
+    const JAN_ITEMS = [
+      { id: 'j1', date: '1 Jan', type: 'normal', title: 'NEW YEAR: Mulai The Art of Learning (Bagian 1) & tulis target Januari', stat: 'charm', pts: 15 },
+      { id: 'j2', date: '2–3 Jan', type: 'ot', title: 'LEMBUR WAVE 1: Sisa arus tahun baru (Rute B)', stat: 'courage', pts: 15 },
+      { id: 'j3', date: '4–9 Jan', type: 'normal', title: 'Rute A: Evaluasi kebocoran jajan di Sheets + Caffeine Reset (6 Jan)', stat: 'proficiency', pts: 18 },
+      { id: 'j4', date: '10 Jan', type: 'off', title: 'LIBUR #1: Cek Beat Street (oli, rem, v-belt) & hitung rasio tabungan lembur', stat: 'proficiency', pts: 20 },
+      { id: 'j5', date: '11–14 Jan', type: 'normal', title: 'Rute A: The Art of Learning (Making Smaller Circles) + catur & AnkiDroid', stat: 'knowledge', pts: 18 },
+      { id: 'j6', date: '15 Jan', type: 'ot', title: 'LEMBUR WAVE 2: Lembur tunggal tengah bulan (tidur 22:00)', stat: 'courage', pts: 12 },
+      { id: 'j7', date: '16–23 Jan', type: 'normal', title: 'Rute A: Soft Zone, target tamat Danganronpa & H-1 Solo Trip Checklist', stat: 'knowledge', pts: 20 },
+      { id: 'j8', date: '24 Jan', type: 'off', title: 'LIBUR #2 SOLO TRIP: Pantai Marina Kalianda (pulang max 13:00)', stat: 'courage', pts: 25 },
+      { id: 'j9', date: '25–28 Jan', type: 'normal', title: 'Rute A: Tamatkan The Art of Learning (Bagian 2)', stat: 'knowledge', pts: 20 },
+      { id: 'j10', date: '29–30 Jan', type: 'ot', title: 'LEMBUR WAVE 3: Lembur penutup Januari', stat: 'courage', pts: 18 },
+      { id: 'j11', date: '31 Jan', type: 'normal', title: 'ARC CLEAR: Evaluasi total tabungan Des–Jan & laporan 5 Personality Stats', stat: 'charm', pts: 25 }
+    ];
+
+    const MEDIA_ITEMS = [
+      { id: 'm1', title: 'Game: Five Hearts Under Roof (Desember)', stat: 'charm', pts: 12 },
+      { id: 'm2', title: 'Game: Danganronpa: Trigger Happy Havoc (Des–Jan)', stat: 'knowledge', pts: 20 },
+      { id: 'm3', title: 'Buku: Esensialisme — Greg McKeown (Desember)', stat: 'knowledge', pts: 20 },
+      { id: 'm4', title: 'Buku: The Art of Learning — Josh Waitzkin (Januari)', stat: 'knowledge', pts: 20 }
+    ];
+
+    const DEFAULT_ALARMS = [
+      { id: 'al1', time: '05:30', label: 'Early Morning: Mandi dingin & Americano', on: true },
+      { id: 'al2', time: '08:00', label: 'Daytime: Mulai Work Grind', on: true },
+      { id: 'al3', time: '17:00', label: 'Evening: Peregangan 3 mnt / Overtime', on: true },
+      { id: 'al4', time: '20:00', label: 'Late Night: AnkiDroid, Buku & Game Slot', on: true },
+      { id: 'al5', time: '22:15', label: 'Layar HP Mati!', on: true },
+      { id: 'al6', time: '22:30', label: 'Save & Rest: Tidur Wajib', on: true }
+    ];
+
+    const ARCANAS = [
+      '0 - Fool', 'I - Magician', 'II - Priestess', 'III - Empress', 'IV - Emperor',
+      'V - Hierophant', 'VI - Lovers', 'VII - Chariot', 'VIII - Justice', 'IX - Hermit',
+      'X - Fortune', 'XI - Strength', 'XII - Hanged Man', 'XIII - Death', 'XIV - Temperance',
+      'XV - Devil', 'XVI - Tower', 'XVII - Star', 'XVIII - Moon', 'XIX - Sun',
+      'XX - Judgement', 'XXI - World', 'XXII - Faith / Councillor'
+    ];
+
+    const DEFAULT_CONFIDANTS = [
+      { id: 'cf-00', name: 'Kawan Tim Lama', arcana: '0 - Fool', style: 'rogue', rank: 4, bg: 'Rekan lama dari masa kompetitif Mobile Legends. Saksi perjalanan jatuh bangun dan tempat bertukar kabar santai.', note: 'Lingkaran awal • Partner diskusi santai saat butuh reset pikiran.', customAvatar: '' },
+      { id: 'cf-01', name: 'Aiko', arcana: 'I - Magician', style: 'cat', rank: 3, bg: 'Kucing cerewet di rumah yang selalu mengeong saat digendong. Pelepas stres utama setelah seharian di jalan.', note: 'Perempuan • +Understanding saat dielus setelah pulang kerja.', customAvatar: '' },
+      { id: 'cf-02', name: 'Reina', arcana: 'II - Priestess', style: 'scholar', rank: 2, bg: 'Sosok tenang dan rapi dengan prinsip kuat. Mengingatkan pentingnya disiplin dan arah tujuan jangka panjang.', note: 'Perempuan • +Knowledge & ketenangan fokus.', customAvatar: '' },
+      { id: 'cf-03', name: 'Bibi Kedai Sarapan', arcana: 'III - Empress', style: 'mentor', rank: 2, bg: 'Pemilik kedai pagi langganan yang selalu menyiapkan sarapan hangat sebelum perjalanan dimulai.', note: 'Support stamina pagi • Energi stabil di jam sibuk.', customAvatar: '' },
+      { id: 'cf-04', name: 'Mekanik Beat Street', arcana: 'IV - Emperor', style: 'mentor', rank: 3, bg: 'Teknisi andalan yang memahami karakter motor harian. Selalu memberi saran sebelum oli dan ban aus.', note: 'Servis & ganti oli rutin • Ban depan 29 psi, belakang 33 psi.', customAvatar: '' },
+      { id: 'cf-05', name: 'Orang Rumah', arcana: 'V - Hierophant', style: 'mentor', rank: 5, bg: 'Sosok yang selalu memastikan makanan dan kebutuhan harian siap di rumah. Penopang utama agar energi terjaga.', note: 'Perempuan • Bereskan piring sendiri & bawa camilan saat libur.', customAvatar: '' },
+      { id: 'cf-06', name: 'Barista Kopi Pagi', arcana: 'VI - Lovers', style: 'starlight', rank: 2, bg: 'Penyedia Americano pagi sebelum jam 09:00. Senyum singkatnya jadi penanda dimulainya rutinitas harian.', note: 'Americano pagi sebelum jam 09:00 • Boost SP kerja.', customAvatar: '' },
+      { id: 'cf-07', name: 'Senior Kurir', arcana: 'VII - Chariot', style: 'rider', rank: 3, bg: 'Rekan seperjuangan di aspal yang paham trik rute, jam ramai, dan cara bertahan saat cuaca tak menentu.', note: 'Berbagi tips rute cepat & trik hindari macet.', customAvatar: '' },
+      { id: 'cf-08', name: 'Rekan Catur', arcana: 'VIII - Justice', style: 'scholar', rank: 2, bg: 'Lawan tanding puzzle dan pembukaan catur. Melatih ketenangan kalkulasi sebelum mengambil langkah besar.', note: 'Latihan 1 puzzle catur cepat • +Knowledge & kalkulasi.', customAvatar: '' },
+      { id: 'cf-09', name: 'Forum Game & Emulator', arcana: 'IX - Hermit', style: 'rogue', rank: 4, bg: 'Komunitas daring tempat berbagi konfigurasi PPSSPP, Vita3K, dan strategi JRPG tanpa menguras waktu.', note: 'Tips setup Coolshark JK02 & progres Danganronpa.', customAvatar: '' },
+      { id: 'cf-10', name: 'Penjaga Warung', arcana: 'X - Fortune', style: 'mentor', rank: 2, bg: 'Singgahan singkat di tengah perjalanan panjang. Obrolan ringan di sini mencairkan kepenatan siang hari.', note: 'Sapa ramah saat istirahat • +Charm & info cuaca.', customAvatar: '' },
+      { id: 'cf-11', name: 'Mentor Kerja', arcana: 'XI - Strength', style: 'rider', rank: 3, bg: 'Sosok berpengalaman yang menunjukkan cara kerja efisien dan menahan tekanan tanpa mengorbankan kesehatan.', note: 'Bimbingan tahan tekanan & kontrol emosi saat lembur.', customAvatar: '' },
+      { id: 'cf-12', name: 'Pemilik Bengkel Ban', arcana: 'XII - Hanged Man', style: 'rogue', rank: 2, bg: 'Penyelamat di saat darurat jalanan. Ketelitiannya menjaga tekanan 29/33 psi memastikan perjalanan aman.', note: 'Persiapan H-1 Solo Trip & cek kampas rem.', customAvatar: '' },
+      { id: 'cf-13', name: 'Pengingat Tidur (Malam)', arcana: 'XIII - Death', style: 'rogue', rank: 3, bg: 'Disiplin mematikan layar pukul 22:15 agar tubuh benar-benar pulih untuk pertempuran esok hari.', note: 'Recovery mode • Wajib tidur tepat waktu.', customAvatar: '' },
+      { id: 'cf-14', name: 'Pengatur Budget Sheets', arcana: 'XIV - Temperance', style: 'scholar', rank: 3, bg: 'Kebiasaan mencatat pemasukan dan pengeluaran harian agar keuangan Des–Jan tetap aman dan terkendali.', note: 'Update Google Sheets tiap malam • Anti bocor.', customAvatar: '' },
+      { id: 'cf-15', name: 'Godaan Jajan Malam', arcana: 'XV - Devil', style: 'rogue', rank: 1, bg: 'Tantangan klasik saat pulang lembur. Menahannya melatih kontrol diri sekaligus menyelamatkan tabungan.', note: 'Resist impulse buying • +Guts & tabungan.', customAvatar: '' },
+      { id: 'cf-16', name: 'Rute Macet Kota', arcana: 'XVI - Tower', style: 'rider', rank: 2, bg: 'Ujian kesabaran harian di jalanan padat. Latihan Stoikisme paling nyata agar emosi tetap dingin.', note: 'Tetap tenang di jalan • +Kindness.', customAvatar: '' },
+      { id: 'cf-17', name: 'Greg McKeown (Buku)', arcana: 'XVII - Star', style: 'scholar', rank: 2, bg: 'Penulis Esensialisme yang membantu menyaring hal penting dan membuang kesibukan yang tidak perlu.', note: 'Target baca Desember • +Knowledge.', customAvatar: '' },
+      { id: 'cf-18', name: 'Josh Waitzkin (Buku)', arcana: 'XVIII - Moon', style: 'scholar', rank: 1, bg: 'Penulis The Art of Learning yang mengajarkan cara belajar mendalam lewat "Making Smaller Circles".', note: 'Target baca Januari • +Knowledge.', customAvatar: '' },
+      { id: 'cf-19', name: 'Tetangga Ramah', arcana: 'XIX - Sun', style: 'starlight', rank: 2, bg: 'Sapaan hangat di lingkungan rumah yang membawa aura positif. Interaksi kecil yang mengubah suasana hari.', note: 'Jaga hubungan baik lingkungan rumah • +Kindness.', customAvatar: '' },
+      { id: 'cf-20', name: 'Evaluasi Akhir Bulan', arcana: 'XX - Judgement', style: 'mentor', rank: 2, bg: 'Sesi refleksi jujur untuk melihat progres tabungan, stamina, dan 5 Personality Stats di penghujung bulan.', note: 'Final review 31 Des & 31 Jan.', customAvatar: '' },
+      { id: 'cf-21', name: 'Diri Sendiri (Protagonist)', arcana: 'XXI - World', style: 'starlight', rank: 1, bg: 'Integrasi seluruh kebiasaan, perjalanan solo, dan kerja keras menuju versi terbaik diri di tahun 2027.', note: 'Arc Clear • Semua stats menuju Rank 5.', customAvatar: '' },
+      { id: 'cf-22', name: 'Teman Jalan / Solo Trip', arcana: 'XXII - Faith / Councillor', style: 'rider', rank: 2, bg: 'Semangat eksplorasi pesisir Pesawaran dan Pantai Marina untuk menyegarkan pikiran setelah lembur panjang.', note: 'Libur #2 tiap bulan • Reset mental penuh.', customAvatar: '' }
+    ];
+
+    function defaultState() {
+      const d = new Date();
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return {
+        theme: 'p5r',
+        weatherIdx: 0,
+        selectedDate: iso,
+        routes: {},
+        dailyChecks: {},
+        customTasks: {},
+        hangoutLogs: {},
+        desChecks: {},
+        janChecks: {},
+        mediaChecks: {},
+        confidants: JSON.parse(JSON.stringify(DEFAULT_CONFIDANTS)),
+        alarms: JSON.parse(JSON.stringify(DEFAULT_ALARMS)),
+        lastAlarmKey: '',
+        bgmVol: 0.35,
+        rainOn: true
+      };
+    }
+
+    let state = loadState();
+    const filters = { des: 'all', jan: 'all' };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch { showToast('Storage penuh! Coba pakai foto lebih kecil.'); }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function renderStarRow(filled, total, cls) {
+      let html = '';
+      for (let i = 1; i <= total; i++) {
+        html += `<span class="${i <= filled ? 'st-filled' : 'st-empty'}">${i <= filled ? '★' : '☆'}</span>`;
+      }
+      return `<div class="${cls}" aria-label="${filled} dari ${total} bintang">${html}</div>`;
+    }
+
+    function toRansomHTML(text) {
+      const classes = ['r1', 'r2', 'r3', 'r4', 'r5'];
+      return text.split('').map((ch, idx) => {
+        if (ch === ' ') return '<span class="sp"></span>';
+        return `<span class="${classes[idx % classes.length]}">${ch}</span>`;
+      }).join('');
+    }
+
+    // === FULL-SCREEN RANK UP / LEVEL UP ANIMATION ===
+    let rankUpTimer = null;
+    function showRankUpOverlay({ headline, arcana, name, sub, filled, total, oldFilled }) {
+      const ov = document.getElementById('rankup-overlay');
+      document.getElementById('ruHeadline').innerHTML = toRansomHTML(headline);
+      document.getElementById('ruArcana').textContent = arcana;
+      document.getElementById('ruName').textContent = name;
+      document.getElementById('ruSub').textContent = sub;
+
+      let sHtml = '';
+      for (let i = 1; i <= total; i++) {
+        if (i <= filled) {
+          const isNew = i > (oldFilled || 0);
+          sHtml += `<span class="ru-star ${isNew ? 'newly' : 'filled'}" style="animation-delay:${isNew ? 0.14 : 0}s">★</span>`;
+        } else {
+          sHtml += `<span class="ru-star">☆</span>`;
+        }
+      }
+      document.getElementById('ruStars').innerHTML = sHtml;
+
+      const sparks = document.getElementById('ruSparks');
+      sparks.innerHTML = '';
+      for (let i = 0; i < 14; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'ru-spark';
+        const ang = (i / 14) * Math.PI * 2;
+        const dist = 120 + Math.random() * 110;
+        sp.style.left = '50%';
+        sp.style.top = '50%';
+        sp.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+        sp.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
+        sp.style.background = i % 2 === 0 ? 'var(--accent-2)' : '#fff';
+        sparks.appendChild(sp);
+      }
+
+      ov.classList.remove('show');
+      void ov.offsetWidth;
+      ov.classList.add('show');
+      playChime('confirm');
+
+      clearTimeout(rankUpTimer);
+      rankUpTimer = setTimeout(() => ov.classList.remove('show'), 2600);
+    }
+
+    document.getElementById('rankup-overlay').onclick = () => {
+      clearTimeout(rankUpTimer);
+      document.getElementById('rankup-overlay').classList.remove('show');
+    };
+
+    function checkStatRankUp(prevPts) {
+      const nextPts = calcStats();
+      const keys = ['knowledge', 'courage', 'proficiency', 'kindness', 'charm'];
+      for (const k of keys) {
+        const oldR = toRank(prevPts[k]);
+        const newR = toRank(nextPts[k]);
+        if (newR > oldR) {
+          const meta = STAT_META[k];
+          showRankUpOverlay({
+            headline: newR === 5 ? 'RANK MAX!' : 'LEVEL UP!',
+            arcana: 'SOCIAL STAT',
+            name: meta.label,
+            sub: `${meta.ranks[oldR - 1]} → ${meta.ranks[newR - 1]} (RANK ${newR})`,
+            filled: newR,
+            total: 5,
+            oldFilled: oldR
+          });
+          break;
+        }
+      }
+    }
+
+    // === HIGH-CONTRAST MONOCHROME HALFTONE ANIME SVG PORTRAIT GENERATOR ===
+    function resolveAnimeStyle(cf) {
+      if (cf.style && cf.style !== 'auto') return cf.style;
+      const arc = (cf.arcana || '').toLowerCase();
+      const nm = (cf.name || '').toLowerCase();
+      if (nm.includes('aiko') || arc.includes('magician')) return 'cat';
+      if (arc.startsWith('0 -') || arc.includes('fool')) return 'fool';
+      if (arc.includes('priestess')) return 'priestess';
+      if (arc.includes('empress')) return 'empress';
+      if (arc.includes('emperor')) return 'emperor';
+      if (arc.includes('hierophant')) return 'hierophant';
+      if (arc.includes('lovers')) return 'lovers';
+      if (arc.includes('chariot')) return 'chariot';
+      if (arc.includes('justice')) return 'justice';
+      if (arc.includes('hermit')) return 'hermit';
+      if (arc.includes('fortune')) return 'fortune';
+      if (arc.includes('strength')) return 'strength';
+      if (arc.includes('hanged')) return 'hanged';
+      if (arc.includes('death')) return 'death';
+      if (arc.includes('temperance')) return 'temperance';
+      if (arc.includes('devil')) return 'devil';
+      if (arc.includes('tower')) return 'tower';
+      if (arc.includes('star')) return 'star';
+      if (arc.includes('moon')) return 'moon';
+      if (arc.includes('sun')) return 'sun';
+      if (arc.includes('judgement')) return 'judgement';
+      if (arc.includes('world')) return 'world';
+      if (arc.includes('faith') || arc.includes('councillor')) return 'faith';
+      return 'rogue';
+    }
+
+    const CONFIDANT_PORTRAIT_SVGS = {
+      fool: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="0 Fool Portrait">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#fff" opacity="0.65"/></pattern></defs>
+          <rect width="100" height="116" fill="#0d0d12"/>
+          <polygon points="0,0 100,0 100,52 0,94" fill="#e60012"/>
+          <polygon points="10,116 34,76 66,76 90,116" fill="#111" stroke="#fff" stroke-width="2.5"/>
+          <polygon points="41,78 59,78 50,108" fill="#fff"/>
+          <path d="M24,52 Q50,14 76,52 L84,84 L16,84 Z" fill="#000"/>
+          <path d="M30,44 Q50,20 70,44 Z" fill="url(#${pid})"/>
+          <path d="M22,50 L46,54 L50,62 L54,54 L78,50 L73,68 L54,65 L50,72 L46,65 L27,68 Z" fill="#fff" stroke="#000" stroke-width="2.5"/>
+          <polygon points="29,55 44,57 42,63 31,62" fill="#000"/>
+          <polygon points="71,55 56,57 58,63 69,62" fill="#000"/>
+          <path d="M40,83 Q50,90 60,83" fill="none" stroke="#fff" stroke-width="3"/>
+          <polygon points="74,14 86,26 74,38 62,26" fill="#ffe600" stroke="#000" stroke-width="2"/>
+        </svg>`,
+      cat: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aiko Cat Portrait">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#fff" opacity="0.7"/></pattern></defs>
+          <rect width="100" height="116" fill="#d90416"/>
+          <polygon points="0,0 100,0 0,72" fill="#111"/>
+          <polygon points="16,44 26,10 44,35" fill="#000" stroke="#fff" stroke-width="2.5"/>
+          <polygon points="22,38 27,18 38,34" fill="#ffe600"/>
+          <polygon points="84,44 74,10 56,35" fill="#000" stroke="#fff" stroke-width="2.5"/>
+          <polygon points="78,38 73,18 62,34" fill="#ffe600"/>
+          <ellipse cx="50" cy="64" rx="31" ry="26" fill="#000" stroke="#fff" stroke-width="2.5"/>
+          <path d="M26,52 Q50,36 74,52 L68,38 L50,32 L32,38 Z" fill="url(#${pid})"/>
+          <polygon points="29,57 44,54 42,66 31,64" fill="#ffe600" stroke="#000" stroke-width="1.5"/>
+          <polygon points="71,57 56,54 58,66 69,64" fill="#ffe600" stroke="#000" stroke-width="1.5"/>
+          <circle cx="37" cy="60" r="2.2" fill="#000"/>
+          <circle cx="63" cy="60" r="2.2" fill="#000"/>
+          <polygon points="46,70 54,70 50,76" fill="#fff"/>
+          <path d="M40,80 Q45,85 50,79 Q55,85 60,80" fill="none" stroke="#fff" stroke-width="2.4"/>
+          <line x1="8" y1="65" x2="29" y2="68" stroke="#fff" stroke-width="2.5"/>
+          <line x1="8" y1="74" x2="29" y2="73" stroke="#fff" stroke-width="2.5"/>
+          <line x1="92" y1="65" x2="71" y2="68" stroke="#fff" stroke-width="2.5"/>
+          <line x1="92" y1="74" x2="71" y2="73" stroke="#fff" stroke-width="2.5"/>
+          <path d="M28,116 Q34,92 50,92 Q66,92 72,116 Z" fill="#000" stroke="#fff" stroke-width="2"/>
+        </svg>`,
+      priestess: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reina Priestess Portrait">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#000" opacity="0.55"/></pattern></defs>
+          <rect width="100" height="116" fill="#e5e5e5"/>
+          <polygon points="0,80 100,24 100,116 0,116" fill="#0e0e14"/>
+          <path d="M20,66 Q22,20 50,18 Q78,20 80,66 L84,82 L16,82 Z" fill="#000"/>
+          <path d="M27,54 Q30,30 50,28 Q70,30 73,54 L50,43 Z" fill="url(#${pid})"/>
+          <path d="M31,52 Q32,34 50,34 Q68,34 69,52 L66,74 L50,89 L34,74 Z" fill="#fff" stroke="#000" stroke-width="2.8"/>
+          <rect x="27" y="54" width="18" height="11" fill="#fff" stroke="#000" stroke-width="2.5"/>
+          <rect x="55" y="54" width="18" height="11" fill="#fff" stroke="#000" stroke-width="2.5"/>
+          <line x1="45" y1="59" x2="55" y2="59" stroke="#000" stroke-width="2.5"/>
+          <circle cx="36" cy="59.5" r="2.2" fill="#000"/>
+          <circle cx="64" cy="59.5" r="2.2" fill="#000"/>
+          <rect x="65" y="34" width="12" height="5" fill="#e60012" transform="rotate(-18 71 36)"/>
+          <path d="M43,80 Q50,83 57,80" fill="none" stroke="#000" stroke-width="2.4"/>
+          <path d="M18,116 Q26,90 50,90 Q74,90 82,116 Z" fill="#e60012" stroke="#fff" stroke-width="2"/>
+        </svg>`,
+      empress: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="III Empress Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#fff" opacity="0.5"/></pattern></defs>
+          <rect width="100" height="116" fill="#171117"/>
+          <polygon points="0,0 100,40 100,116 0,76" fill="#e60012"/>
+          <polygon points="50,12 64,34 86,26 76,52 50,42 24,52 14,26 36,34" fill="#ffe600" stroke="#000" stroke-width="2.5"/>
+          <path d="M50,48 C76,48 84,78 50,104 C16,78 24,48 50,48 Z" fill="#000" stroke="#fff" stroke-width="3"/>
+          <path d="M50,58 C66,62 66,84 50,96 C34,84 34,62 50,58 Z" fill="url(#${pid})"/>
+          <circle cx="50" cy="74" r="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
+        </svg>`,
+      emperor: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IV Emperor Mechanic Emblem">
+          <defs><pattern id="${pid}" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="3.5" height="3.5" fill="#fff" opacity="0.25"/></pattern></defs>
+          <rect width="100" height="116" fill="#111216"/>
+          <rect x="8" y="8" width="84" height="100" fill="url(#${pid})" stroke="#e60012" stroke-width="3"/>
+          <g transform="rotate(-38 50 58)">
+            <rect x="42" y="18" width="16" height="80" fill="#fff" stroke="#000" stroke-width="3"/>
+            <circle cx="50" cy="22" r="14" fill="#000" stroke="#fff" stroke-width="3"/>
+            <rect x="45" y="14" width="10" height="12" fill="#e60012"/>
+          </g>
+          <circle cx="50" cy="58" r="18" fill="#000" stroke="#ffe600" stroke-width="3.5"/>
+          <circle cx="50" cy="58" r="7" fill="#e60012"/>
+        </svg>`,
+      hierophant: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orang Rumah Hierophant Portrait">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#000" opacity="0.45"/></pattern></defs>
+          <rect width="100" height="116" fill="#231418"/>
+          <polygon points="0,0 100,0 100,64 0,104" fill="#e60012"/>
+          <circle cx="50" cy="23" r="13" fill="#000" stroke="#fff" stroke-width="2.5"/>
+          <path d="M24,62 Q26,32 50,32 Q74,32 76,62 L72,74 L50,88 L28,74 Z" fill="#fff" stroke="#000" stroke-width="2.8"/>
+          <path d="M24,60 Q32,38 50,38 Q68,38 76,60 L66,46 L50,53 L34,46 Z" fill="#000"/>
+          <path d="M35,58 Q41,55 46,59" fill="none" stroke="#000" stroke-width="2.6"/>
+          <path d="M54,59 Q59,55 65,58" fill="none" stroke="#000" stroke-width="2.6"/>
+          <path d="M42,76 Q50,82 58,76" fill="none" stroke="#000" stroke-width="2.5"/>
+          <path d="M14,116 Q22,90 50,90 Q78,90 86,116 Z" fill="#000" stroke="#fff" stroke-width="2.5"/>
+          <path d="M68,94 H88 V105 Q88,112 78,112 Q68,112 68,105 Z" fill="#ffe600" stroke="#000" stroke-width="2"/>
+        </svg>`,
+      lovers: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VI Lovers Coffee Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#ffe600" opacity="0.45"/></pattern></defs>
+          <rect width="100" height="116" fill="#140c10"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <path d="M24,64 C24,44 76,44 76,64 L72,94 Q72,102 50,102 Q28,102 28,94 Z" fill="#fff" stroke="#000" stroke-width="3"/>
+          <path d="M75,58 Q93,58 93,74 Q93,88 73,88" fill="none" stroke="#e60012" stroke-width="6"/>
+          <path d="M36,38 Q30,26 38,16 M50,36 Q44,22 52,12 M64,38 Q58,26 66,16" fill="none" stroke="#ffe600" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="50" cy="76" rx="11" ry="15" fill="#000" transform="rotate(-14 50 76)"/>
+          <path d="M50,62 Q54,76 50,90" fill="none" stroke="#e60012" stroke-width="3"/>
+        </svg>`,
+      chariot: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VII Chariot Courier Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><line x1="0" y1="6" x2="6" y2="0" stroke="#fff" stroke-width="1.2" opacity="0.35"/></pattern></defs>
+          <rect width="100" height="116" fill="#0c0e14"/>
+          <polygon points="0,12 100,0 100,104 0,116" fill="url(#${pid})"/>
+          <line x1="4" y1="24" x2="36" y2="24" stroke="#e60012" stroke-width="4"/>
+          <line x1="8" y1="36" x2="44" y2="36" stroke="#ffe600" stroke-width="3"/>
+          <path d="M22,64 Q24,26 56,26 Q84,26 88,58 L84,74 L24,74 Z" fill="#fff" stroke="#000" stroke-width="3"/>
+          <polygon points="48,44 86,44 84,62 46,62" fill="#000"/>
+          <rect x="22" y="79" width="56" height="27" fill="#e60012" stroke="#fff" stroke-width="2.5"/>
+          <line x1="50" y1="79" x2="50" y2="106" stroke="#ffe600" stroke-width="4"/>
+        </svg>`,
+      justice: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VIII Justice Chess Emblem">
+          <defs><pattern id="${pid}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff" opacity="0.18"/></pattern></defs>
+          <rect width="100" height="116" fill="#121216"/>
+          <rect x="6" y="6" width="88" height="104" fill="url(#${pid})" stroke="#fff" stroke-width="2"/>
+          <line x1="50" y1="16" x2="50" y2="96" stroke="#ffe600" stroke-width="4"/>
+          <line x1="18" y1="36" x2="82" y2="36" stroke="#fff" stroke-width="4"/>
+          <polygon points="18,36 8,62 28,62" fill="#e60012" stroke="#000" stroke-width="2"/>
+          <polygon points="82,36 72,62 92,62" fill="#e60012" stroke="#000" stroke-width="2"/>
+          <path d="M36,96 L39,72 L30,66 L44,52 L60,54 L66,72 L58,76 L64,96 Z" fill="#fff" stroke="#000" stroke-width="2.5"/>
+        </svg>`,
+      hermit: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IX Hermit CRT Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#00e5ff" opacity="0.4"/></pattern></defs>
+          <rect width="100" height="116" fill="#090c12"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <rect x="12" y="16" width="76" height="58" rx="8" fill="#1f2029" stroke="#fff" stroke-width="3.5"/>
+          <rect x="19" y="23" width="62" height="44" rx="4" fill="#000" stroke="#e60012" stroke-width="2"/>
+          <polygon points="41,34 65,45 41,56" fill="#ffe600"/>
+          <rect x="18" y="82" width="64" height="22" rx="9" fill="#fff" stroke="#000" stroke-width="3"/>
+          <circle cx="33" cy="93" r="5" fill="#000"/>
+          <circle cx="67" cy="93" r="3.5" fill="#e60012"/>
+          <circle cx="74" cy="88" r="3.5" fill="#000"/>
+        </svg>`,
+      fortune: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="X Fortune Compass Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#ffe600" opacity="0.3"/></pattern></defs>
+          <rect width="100" height="116" fill="#18120c"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <circle cx="50" cy="58" r="36" fill="none" stroke="#ffe600" stroke-width="3"/>
+          <circle cx="50" cy="58" r="24" fill="#000" stroke="#fff" stroke-width="2.5"/>
+          <polygon points="50,12 58,50 96,58 58,66 50,104 42,66 4,58 42,50" fill="#e60012" stroke="#000" stroke-width="2"/>
+          <circle cx="50" cy="58" r="7" fill="#fff"/>
+        </svg>`,
+      strength: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XI Strength Iron Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="6" fill="#fff" opacity="0.16"/></pattern></defs>
+          <rect width="100" height="116" fill="#101012"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <rect x="10" y="52" width="80" height="12" fill="#ffe600" stroke="#000" stroke-width="2.5"/>
+          <rect x="14" y="30" width="14" height="56" rx="2" fill="#fff" stroke="#000" stroke-width="3"/>
+          <rect x="72" y="30" width="14" height="56" rx="2" fill="#fff" stroke="#000" stroke-width="3"/>
+          <rect x="28" y="38" width="8" height="40" fill="#e60012" stroke="#000" stroke-width="2"/>
+          <rect x="64" y="38" width="8" height="40" fill="#e60012" stroke="#000" stroke-width="2"/>
+        </svg>`,
+      hanged: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XII Hanged Man Tire Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#e60012" opacity="0.35"/></pattern></defs>
+          <rect width="100" height="116" fill="#0e0e12"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <circle cx="50" cy="60" r="34" fill="none" stroke="#fff" stroke-width="11" stroke-dasharray="9 5"/>
+          <circle cx="50" cy="60" r="20" fill="#000" stroke="#e60012" stroke-width="3"/>
+          <line x1="50" y1="12" x2="50" y2="96" stroke="#ffe600" stroke-width="4"/>
+          <line x1="34" y1="26" x2="66" y2="26" stroke="#ffe600" stroke-width="4"/>
+        </svg>`,
+      death: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XIII Death Hourglass Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#fff" opacity="0.35"/></pattern></defs>
+          <rect width="100" height="116" fill="#0a0a0e"/>
+          <polygon points="0,0 100,116 0,116" fill="#1b070c"/>
+          <rect x="24" y="18" width="52" height="8" fill="#fff" stroke="#000" stroke-width="2"/>
+          <rect x="24" y="90" width="52" height="8" fill="#fff" stroke="#000" stroke-width="2"/>
+          <polygon points="30,26 70,26 50,58" fill="url(#${pid})" stroke="#ffe600" stroke-width="2.5"/>
+          <polygon points="30,90 70,90 50,58" fill="#e60012" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="50" cy="58" r="5" fill="#fff"/>
+        </svg>`,
+      temperance: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XIV Temperance Flask Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#fff" opacity="0.3"/></pattern></defs>
+          <rect width="100" height="116" fill="#0d161b"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <rect x="42" y="18" width="16" height="22" fill="#fff" stroke="#000" stroke-width="2.5"/>
+          <path d="M42,40 L18,94 Q16,102 26,102 L74,102 Q84,102 82,94 L58,40 Z" fill="#000" stroke="#fff" stroke-width="3"/>
+          <path d="M26,76 Q50,66 74,76 L80,96 L20,96 Z" fill="#e60012"/>
+          <circle cx="42" cy="86" r="4" fill="#ffe600"/>
+          <circle cx="60" cy="82" r="3" fill="#fff"/>
+        </svg>`,
+      devil: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XV Devil Mask Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#000" opacity="0.45"/></pattern></defs>
+          <rect width="100" height="116" fill="#e60012"/>
+          <path d="M18,52 L14,14 L38,38 Q50,32 62,38 L86,14 L82,52 Q84,94 50,104 Q16,94 18,52 Z" fill="#000" stroke="#fff" stroke-width="3"/>
+          <polygon points="28,56 45,52 42,66 30,64" fill="#ffe600"/>
+          <polygon points="72,56 55,52 58,66 70,64" fill="#ffe600"/>
+          <path d="M34,82 L42,76 L50,84 L58,76 L66,82" fill="none" stroke="#fff" stroke-width="3"/>
+          <rect x="38" y="18" width="24" height="24" rx="4" fill="url(#${pid})" stroke="#ffe600" stroke-width="2" transform="rotate(14 50 30)"/>
+        </svg>`,
+      tower: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XVI Tower Lightning Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="6" y2="6" stroke="#fff" stroke-width="1.2" opacity="0.28"/></pattern></defs>
+          <rect width="100" height="116" fill="#120c14"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <polygon points="34,102 40,34 60,34 66,102" fill="#2b2b36" stroke="#fff" stroke-width="2.5"/>
+          <polygon points="56,10 26,62 50,62 38,106 78,48 54,48" fill="#ffe600" stroke="#000" stroke-width="3"/>
+        </svg>`,
+      star: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XVII Star Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#fff" opacity="0.3"/></pattern></defs>
+          <rect width="100" height="116" fill="#080d1e"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <circle cx="50" cy="58" r="34" fill="none" stroke="#ffe600" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <polygon points="50,16 61,44 91,46 68,65 75,95 50,79 25,95 32,65 9,46 39,44" fill="#fff" stroke="#e60012" stroke-width="3"/>
+        </svg>`,
+      moon: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XVIII Moon Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#000" opacity="0.45"/></pattern></defs>
+          <rect width="100" height="116" fill="#0b1021"/>
+          <path d="M68,18 A38,38 0 1,0 74,96 A30,30 0 1,1 68,18 Z" fill="#ffe600" stroke="#fff" stroke-width="2.5"/>
+          <path d="M0,86 Q25,74 50,86 T100,86 V116 H0 Z" fill="#e60012"/>
+          <path d="M0,98 Q25,88 50,98 T100,98 V116 H0 Z" fill="url(#${pid})"/>
+        </svg>`,
+      sun: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XIX Sun Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#e60012" opacity="0.3"/></pattern></defs>
+          <rect width="100" height="116" fill="#1e1208"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <polygon points="50,8 57,30 82,18 72,42 94,54 70,64 82,88 58,78 50,104 42,78 18,88 30,64 6,54 28,42 18,18 43,30" fill="#ffe600" stroke="#000" stroke-width="2.5"/>
+          <circle cx="50" cy="56" r="16" fill="#e60012" stroke="#fff" stroke-width="3"/>
+        </svg>`,
+      judgement: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XX Judgement Bell Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#fff" opacity="0.28"/></pattern></defs>
+          <rect width="100" height="116" fill="#141016"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <path d="M50,18 L50,30 M28,82 Q28,34 50,34 Q72,34 72,82 L84,92 H16 Z" fill="#ffe600" stroke="#000" stroke-width="3"/>
+          <circle cx="50" cy="98" r="8" fill="#e60012" stroke="#fff" stroke-width="2"/>
+        </svg>`,
+      world: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XXI World Globe Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#000" opacity="0.35"/></pattern></defs>
+          <rect width="100" height="116" fill="#0d1722"/>
+          <circle cx="50" cy="58" r="34" fill="#fff" stroke="#000" stroke-width="3"/>
+          <ellipse cx="50" cy="58" rx="16" ry="34" fill="none" stroke="#000" stroke-width="2.5"/>
+          <line x1="16" y1="58" x2="84" y2="58" stroke="#000" stroke-width="2.5"/>
+          <polygon points="50,14 60,54 88,36 62,64 50,102 40,62 12,80 38,52" fill="#e60012" opacity="0.85"/>
+          <circle cx="50" cy="58" r="34" fill="url(#${pid})"/>
+        </svg>`,
+      faith: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="XXII Faith Feather Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#ffe600" opacity="0.35"/></pattern></defs>
+          <rect width="100" height="116" fill="#180a10"/>
+          <rect x="0" y="0" width="100" height="116" fill="url(#${pid})"/>
+          <path d="M24,98 Q38,44 82,16 Q72,62 42,84 Z" fill="#fff" stroke="#000" stroke-width="3"/>
+          <line x1="20" y1="104" x2="74" y2="26" stroke="#e60012" stroke-width="3.5"/>
+          <circle cx="30" cy="34" r="12" fill="none" stroke="#ffe600" stroke-width="3.5"/>
+          <line x1="42" y1="34" x2="62" y2="34" stroke="#ffe600" stroke-width="3.5"/>
+          <line x1="56" y1="34" x2="56" y2="45" stroke="#ffe600" stroke-width="3.5"/>
+        </svg>`,
+      rogue: (pid) => `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phantom Rogue Emblem">
+          <defs><pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#fff" opacity="0.45"/></pattern></defs>
+          <rect width="100" height="116" fill="#121218"/>
+          <polygon points="50,10 90,58 50,106 10,58" fill="#e60012" stroke="#fff" stroke-width="3"/>
+          <polygon points="50,24 76,58 50,92 24,58" fill="#000"/>
+          <polygon points="50,36 64,58 50,80 36,58" fill="url(#${pid})"/>
+        </svg>`
+    };
+
+    function renderAnimePortrait(cf) {
+      if (cf.customAvatar) {
+        return `<img src="${cf.customAvatar}" alt="${cf.name || 'Confidant'}" />`;
+      }
+      const style = resolveAnimeStyle(cf);
+      const pid = `ht_${String(cf.id || 'x').replace(/[^a-zA-Z0-9]/g, '')}_${style}`;
+      const builder = CONFIDANT_PORTRAIT_SVGS[style] || CONFIDANT_PORTRAIT_SVGS.rogue;
+      return builder(pid);
+    }
+
+    function renderAnimePortrait(cf) {
+      if (cf.customAvatar) {
+        return `<img src="${cf.customAvatar}" alt="${cf.name || 'Confidant'}" />`;
+      }
+      const style = resolveAnimeStyle(cf);
+      const pid = `ht_${String(cf.id || 'x').replace(/[^a-zA-Z0-9]/g, '')}`;
+      const ears = style === 'cat' ? `
+        <polygon points="18,38 28,8 42,30" fill="#000" stroke="#fff" stroke-width="2"/>
+        <polygon points="23,33 29,15 37,28" fill="#fff"/>
+        <polygon points="82,38 72,8 58,30" fill="#000" stroke="#fff" stroke-width="2"/>
+        <polygon points="77,33 71,15 63,28" fill="#fff"/>
+      ` : '';
+      const glasses = style === 'scholar' ? `
+        <rect x="26" y="54" width="18" height="11" fill="none" stroke="#000" stroke-width="2.5"/>
+        <rect x="56" y="54" width="18" height="11" fill="none" stroke="#000" stroke-width="2.5"/>
+        <line x1="44" y1="59" x2="56" y2="59" stroke="#000" stroke-width="2.5"/>
+      ` : '';
+      const mask = style === 'rogue' ? `
+        <polygon points="24,54 47,57 50,62 53,57 76,54 73,65 53,64 50,68 47,64 27,65" fill="#000" stroke="#fff" stroke-width="1.5"/>
+      ` : '';
+      const whiskers = style === 'cat' ? `
+        <line x1="16" y1="67" x2="31" y2="69" stroke="#000" stroke-width="1.8"/>
+        <line x1="16" y1="73" x2="31" y2="72" stroke="#000" stroke-width="1.8"/>
+        <line x1="84" y1="67" x2="69" y2="69" stroke="#000" stroke-width="1.8"/>
+        <line x1="84" y1="73" x2="69" y2="72" stroke="#000" stroke-width="1.8"/>
+      ` : '';
+
+      return `
+        <svg viewBox="0 0 100 116" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${cf.name || 'Portrait'}">
+          <defs>
+            <pattern id="${pid}" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.4" fill="#fff" opacity="0.65"/>
+            </pattern>
+          </defs>
+          <rect width="100" height="116" fill="#d90416"/>
+          <polygon points="0,0 100,0 100,48 0,92" fill="#e5e5e5"/>
+          <polygon points="0,78 100,26 100,56 0,108" fill="#000"/>
+          ${ears}
+          <!-- Noir Back Hair -->
+          <path d="M18,56 Q18,18 50,16 Q82,18 82,56 L88,100 L12,100 Z" fill="#000"/>
+          <path d="M22,52 Q24,22 50,20 Q76,22 78,52 L74,40 L26,40 Z" fill="url(#${pid})"/>
+          <!-- Shoulders -->
+          <path d="M14,116 Q22,90 50,88 Q78,90 86,116 Z" fill="#000" stroke="#fff" stroke-width="2"/>
+          <polygon points="39,90 61,90 50,114" fill="#fff"/>
+          <polygon points="45,92 55,92 50,108" fill="#000"/>
+          <!-- Neck -->
+          <rect x="43" y="80" width="14" height="15" fill="#fff" stroke="#000" stroke-width="2.5"/>
+          <!-- Face -->
+          <path d="M29,48 Q29,34 50,34 Q71,34 71,48 L69,70 Q50,89 31,70 Z" fill="#fff" stroke="#000" stroke-width="3"/>
+          <!-- Sharp Anime Eyes -->
+          <polygon points="31,57 44,55 44,63 32,64" fill="#000"/>
+          <circle cx="38.5" cy="59.5" r="2.2" fill="#fff"/>
+          <polygon points="69,57 56,55 56,63 68,64" fill="#000"/>
+          <circle cx="61.5" cy="59.5" r="2.2" fill="#fff"/>
+          <!-- Eyebrows -->
+          <path d="M30,50 L45,52" stroke="#000" stroke-width="2.8" stroke-linecap="square"/>
+          <path d="M70,50 L55,52" stroke="#000" stroke-width="2.8" stroke-linecap="square"/>
+          <!-- Nose & Mouth -->
+          <path d="M50,64 L48.5,72 L51.5,72" fill="none" stroke="#000" stroke-width="1.8"/>
+          <path d="M43,79 Q50,83 57,79" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round"/>
+          ${glasses}
+          ${mask}
+          ${whiskers}
+          <!-- Front Bangs -->
+          <path d="M25,52 Q28,22 50,20 Q72,22 75,52 L66,40 L58,54 L50,39 L41,54 L34,41 Z" fill="#000"/>
+          <path d="M28,44 Q32,26 50,24 Q68,26 72,44 L64,34 L36,34 Z" fill="url(#${pid})"/>
+        </svg>
+      `;
+    }
+
+    // === WEB AUDIO API ENGINE (BENEATH THE MASK RAIN + LOCAL MP3) ===
+    let audioCtx = null, masterGain = null, rainSource = null, rainGain = null;
+    let bgmTimer = null, bgmStep = 0, bgmPlaying = false, bgmMuted = false, localMp3Url = null;
+    const localAudioEl = document.getElementById('localAudioEl');
+
+    const BGM_PATTERNS = {
+      beneath: {
+        tempoMs: 420,
+        bass: [110.0, 0, 110.0, 98.0, 87.31, 0, 87.31, 73.42, 98.0, 0, 98.0, 123.47, 82.41, 0, 98.0, 110.0],
+        chords: [
+          [220.0, 261.63, 329.63, 392.0, 493.88],
+          [174.61, 220.0, 261.63, 329.63, 392.0],
+          [196.0, 246.94, 293.66, 349.23, 440.0],
+          [164.81, 196.0, 246.94, 293.66, 369.99]
+        ],
+        wave: 'sine'
+      },
+      p4g: {
+        tempoMs: 280,
+        bass: [130.81, 0, 130.81, 146.83, 110.0, 0, 110.0, 130.81, 87.31, 0, 87.31, 98.0, 98.0, 0, 123.47, 130.81],
+        chords: [
+          [261.63, 329.63, 392.0, 493.88],
+          [220.0, 261.63, 329.63, 392.0],
+          [174.61, 220.0, 261.63, 329.63],
+          [196.0, 246.94, 293.66, 349.23]
+        ],
+        wave: 'sine'
+      },
+      p3r: {
+        tempoMs: 245,
+        bass: [73.42, 73.42, 0, 87.31, 110.0, 0, 98.0, 87.31, 65.41, 65.41, 0, 73.42, 82.41, 0, 73.42, 65.41],
+        chords: [
+          [146.83, 220.0, 261.63, 329.63],
+          [130.81, 196.0, 246.94, 293.66],
+          [110.0, 174.61, 220.0, 261.63],
+          [123.47, 185.0, 246.94, 293.66]
+        ],
+        wave: 'sawtooth'
+      }
+    };
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = bgmMuted ? 0 : (state.bgmVol ?? 0.35);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playChime(type) {
+      try {
+        ensureAudio();
+        const notes = type === 'confirm' ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 880.0];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.08, audioCtx.currentTime + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.07 + 0.22);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.07);
+          osc.stop(audioCtx.currentTime + i * 0.07 + 0.24);
+        });
+      } catch {}
+    }
+
+    function playNoiseHat(now, vol) {
+      try {
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.04);
+        const buf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = 'highpass'; hp.frequency.value = 6000;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(vol, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+        src.connect(hp); hp.connect(g); g.connect(masterGain);
+        src.start(now);
+      } catch {}
+    }
+
+    function startRainAmbience() {
+      ensureAudio();
+      if (rainSource) return;
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const out = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        out[i] = (b0 + b1 + b2 + white * 0.02) * 0.6;
+      }
+      rainSource = audioCtx.createBufferSource();
+      rainSource.buffer = buffer;
+      rainSource.loop = true;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass'; filter.frequency.value = 1400;
+      rainGain = audioCtx.createGain();
+      rainGain.gain.value = (state.rainOn && !bgmMuted) ? 0.32 : 0;
+      rainSource.connect(filter); filter.connect(rainGain); rainGain.connect(masterGain);
+      rainSource.start();
+    }
+
+    function updateRainGain() {
+      if (rainGain && audioCtx) {
+        rainGain.gain.setTargetAtTime((state.rainOn && !bgmMuted && bgmPlaying) ? 0.32 : 0, audioCtx.currentTime, 0.15);
+      }
+      const rb = document.getElementById('rainToggleBtn');
+      if (rb) {
+        rb.textContent = state.rainOn ? '🌧️ ON' : '🌧️ OFF';
+        rb.classList.toggle('muted', !state.rainOn);
+      }
+    }
+
+    function bgmTick() {
+      if (!bgmPlaying || !audioCtx) return;
+      const vibe = document.getElementById('bgmTrackSelect').value || 'beneath';
+      if (vibe === 'local') return;
+      const pat = BGM_PATTERNS[vibe] || BGM_PATTERNS.beneath;
+      const now = audioCtx.currentTime;
+
+      const bf = pat.bass[bgmStep % pat.bass.length];
+      if (bf > 0) {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = vibe === 'p3r' ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(bf, now);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.13, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass'; lp.frequency.value = 380;
+        osc.connect(lp); lp.connect(g); g.connect(masterGain);
+        osc.start(now); osc.stop(now + 0.4);
+      }
+
+      if (bgmStep % 4 === 0) {
+        const chord = pat.chords[Math.floor(bgmStep / 4) % pat.chords.length];
+        chord.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = pat.wave;
+          osc.frequency.setValueAtTime(freq, now + idx * 0.02);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(vibe === 'beneath' ? 0.04 : 0.03, now + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+          osc.connect(g); g.connect(masterGain);
+          osc.start(now + idx * 0.02); osc.stop(now + 1.55);
+        });
+      }
+      if (bgmStep % 2 === 1) playNoiseHat(now, vibe === 'beneath' ? 0.02 : 0.04);
+      bgmStep++;
+    }
+
+    function startBGM() {
+      ensureAudio();
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      const vibe = document.getElementById('bgmTrackSelect').value || 'beneath';
+      bgmPlaying = true;
+      if (vibe === 'local' && localMp3Url) {
+        localAudioEl.volume = bgmMuted ? 0 : (state.bgmVol ?? 0.35);
+        localAudioEl.play().catch(() => {});
+      } else {
+        localAudioEl.pause();
+        const pat = BGM_PATTERNS[vibe] || BGM_PATTERNS.beneath;
+        bgmTick();
+        bgmTimer = setInterval(bgmTick, pat.tempoMs);
+      }
+      if (state.rainOn) startRainAmbience();
+      updateRainGain();
+      document.getElementById('bgmPlayBtn').textContent = '⏸ BGM';
+    }
+
+    function stopBGM() {
+      bgmPlaying = false;
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+      localAudioEl.pause();
+      updateRainGain();
+      document.getElementById('bgmPlayBtn').textContent = '▶ BGM';
+    }
+
+    // === HUD & REALTIME ALARM ===
+    function updateHUD() {
+      const now = new Date();
+      document.getElementById('hudMM').textContent = String(now.getMonth() + 1).padStart(2, '0');
+      document.getElementById('hudDD').textContent = String(now.getDate()).padStart(2, '0');
+      const days = ['SUNDAY • MINGGU', 'MONDAY • SENIN', 'TUESDAY • SELASA', 'WEDNESDAY • RABU', 'THURSDAY • KAMIS', 'FRIDAY • JUMAT', 'SATURDAY • SABTU'];
+      document.getElementById('hudDay').textContent = days[now.getDay()];
+
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mi = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('hudClock').textContent = `${hh}:${mi}:${ss}`;
+
+      const h = now.getHours() + now.getMinutes() / 60;
+      let slot = '🌙 SAVE & REST';
+      if (h >= 5.5 && h < 8) slot = '🌅 EARLY MORNING';
+      else if (h >= 8 && h < 17) slot = '☀️ DAYTIME';
+      else if (h >= 17 && h < 20) slot = '🌆 EVENING';
+      else if (h >= 20 && h < 22.5) slot = '🌃 LATE NIGHT';
+      document.getElementById('hudSlot').textContent = slot;
+
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const next = DEADLINES.find(d => new Date(d.date + 'T00:00:00') >= todayMid) || DEADLINES[DEADLINES.length - 1];
+      const diff = Math.max(0, Math.ceil((new Date(next.date + 'T00:00:00') - todayMid) / 86400000));
+      document.getElementById('deadlineTitle').textContent = `DAYS UNTIL • ${next.title}`;
+      document.getElementById('deadlineCount').textContent = diff === 0 ? 'TODAY!' : `${diff} DAYS`;
+
+      const w = WEATHERS[state.weatherIdx % WEATHERS.length];
+      document.getElementById('weatherIcon').textContent = w.icon;
+      document.getElementById('weatherLabel').textContent = w.label;
+
+      const curHM = `${hh}:${mi}`;
+      const alarmKey = `${now.toDateString()}-${curHM}`;
+      if (state.lastAlarmKey !== alarmKey && now.getSeconds() < 3) {
+        const hit = state.alarms.find(a => a.on && a.time === curHM);
+        if (hit) {
+          state.lastAlarmKey = alarmKey; saveState();
+          playChime('confirm');
+          showToast(`🔔 ${hit.time} — ${hit.label}`);
+          if (window.Notification && Notification.permission === 'granted') {
+            new Notification('Protagonist Walkthrough', { body: `${hit.time} — ${hit.label}` });
+          }
+        }
+      }
+    }
+
+    // === RENDER HANGOUT SLOT (INTEGRATED IN HARI INI) ===
+    function renderHangoutSlot() {
+      const sel = document.getElementById('hangoutSelect');
+      const prevVal = sel.value;
+      sel.innerHTML = (state.confidants || []).map(c =>
+        `<option value="${c.id}">${c.arcana} — ${c.name} (Rank ${c.rank})</option>`
+      ).join('');
+      const log = state.hangoutLogs[state.selectedDate];
+      if (log && state.confidants.some(c => c.id === log.confId)) {
+        sel.value = log.confId;
+      } else if (prevVal && state.confidants.some(c => c.id === prevVal)) {
+        sel.value = prevVal;
+      }
+      const badge = document.getElementById('hangoutStatusBadge');
+      const btn = document.getElementById('hangoutCheckBtn');
+      if (log && log.done) {
+        badge.textContent = 'CLEAR!';
+        badge.style.background = 'var(--accent)';
+        badge.style.color = '#fff';
+        btn.textContent = '✔ SUDAH';
+      } else {
+        badge.textContent = 'BELUM';
+        badge.style.background = '#000';
+        badge.style.color = 'var(--accent-2)';
+        btn.textContent = '✔ TEMUI';
+      }
+    }
+
+    function renderToday() {
+      const date = state.selectedDate;
+      document.getElementById('datePicker').value = date;
+      const route = state.routes[date] || 'A';
+      document.getElementById('activeRouteBadge').textContent = `RUTE ${route}`;
+      document.querySelectorAll('.route-btn').forEach(b => b.classList.toggle('active', b.dataset.route === route));
+
+      renderHangoutSlot();
+
+      const tasks = [...DAILY_TEMPLATES[route], ...(state.customTasks[date] || [])];
+      const checks = state.dailyChecks[date] || {};
+      const list = document.getElementById('todayTaskList');
+      list.innerHTML = '';
+      let doneCount = 0;
+
+      tasks.forEach(t => {
+        const done = !!checks[t.id];
+        if (done) doneCount++;
+        const el = document.createElement('div');
+        el.className = 'task-item' + (done ? ' done' : '');
+        el.innerHTML = `
+          <div class="task-check">${done ? '✔' : ''}</div>
+          <div class="task-body">
+            <div class="task-title">${t.title}</div>
+            <div class="task-meta"><span>${t.slot || 'CUSTOM'}</span>${t.stat ? `<span class="stat-tag">+${t.pts || 5} ${t.stat.toUpperCase()}</span>` : ''}</div>
+          </div>
+          ${done ? '<div class="clear-stamp">CLEAR!</div>' : ''}
+        `;
+        el.onclick = () => {
+          const prevPts = calcStats();
+          if (!state.dailyChecks[date]) state.dailyChecks[date] = {};
+          state.dailyChecks[date][t.id] = !done;
+          saveState();
+          if (!done) {
+            playChime('stat');
+            showToast(`CLEAR! +${t.pts || 5} ${(t.stat || 'EXP').toUpperCase()}`);
+            checkStatRankUp(prevPts);
+          }
+          renderToday(); renderStats();
+        };
+        list.appendChild(el);
+      });
+
+      const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+      document.getElementById('todayProgressTxt').textContent = `${doneCount} / ${tasks.length} (${pct}%)`;
+      document.getElementById('todayProgressBar').style.width = `${pct}%`;
+    }
+
+    function renderMonthList(elId, items, storeKey, filterVal) {
+      const container = document.getElementById(elId);
+      container.innerHTML = '';
+      items.forEach(it => {
+        const done = !!state[storeKey][it.id];
+        if (filterVal === 'todo' && done) return;
+        if (filterVal === 'off' && it.type !== 'off') return;
+        if (filterVal === 'ot' && it.type !== 'ot') return;
+        const el = document.createElement('div');
+        el.className = 'task-item' + (done ? ' done' : '');
+        el.innerHTML = `
+          <div class="task-check">${done ? '✔' : ''}</div>
+          <div class="task-body">
+            <div class="task-title">${it.title}</div>
+            <div class="task-meta"><span>📅 ${it.date}</span><span class="stat-tag">+${it.pts} ${it.stat.toUpperCase()}</span></div>
+          </div>
+          ${done ? '<div class="clear-stamp">CLEAR!</div>' : ''}
+        `;
+        el.onclick = () => {
+          const prevPts = calcStats();
+          state[storeKey][it.id] = !done; saveState();
+          if (!done) {
+            playChime('stat');
+            showToast(`ARC PROGRESS! +${it.pts} ${it.stat.toUpperCase()}`);
+            checkStatRankUp(prevPts);
+          }
+          renderMonthList(elId, items, storeKey, filters[elId === 'desList' ? 'des' : 'jan']);
+          renderStats();
+        };
+        container.appendChild(el);
+      });
+    }
+
+    // === SOCIAL STATS PENTAGON RADAR ===
+    function calcStats() {
+      const pts = { knowledge: 0, courage: 0, proficiency: 0, kindness: 0, charm: 0 };
+      Object.entries(state.dailyChecks).forEach(([date, map]) => {
+        const all = [...DAILY_TEMPLATES[state.routes[date] || 'A'], ...(state.customTasks[date] || [])];
+        all.forEach(t => { if (map[t.id] && t.stat && pts[t.stat] !== undefined) pts[t.stat] += (t.pts || 5); });
+      });
+      DES_ITEMS.forEach(t => { if (state.desChecks[t.id]) pts[t.stat] += t.pts; });
+      JAN_ITEMS.forEach(t => { if (state.janChecks[t.id]) pts[t.stat] += t.pts; });
+      MEDIA_ITEMS.forEach(t => { if (state.mediaChecks[t.id]) pts[t.stat] += t.pts; });
+      return pts;
+    }
+
+    function toRank(score) {
+      if (score >= 160) return 5;
+      if (score >= 110) return 4;
+      if (score >= 65) return 3;
+      if (score >= 30) return 2;
+      return 1;
+    }
+
+    function renderStats() {
+      const pts = calcStats();
+      const keys = ['knowledge', 'courage', 'proficiency', 'kindness', 'charm'];
+      const ranks = keys.map(k => toRank(pts[k]));
+      const cx = 150, cy = 132, maxR = 82;
+      let out = '';
+
+      for (let lvl = 1; lvl <= 5; lvl++) {
+        const r = (maxR * lvl) / 5;
+        const p = keys.map((_, i) => {
+          const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+          return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+        }).join(' ');
+        out += `<polygon points="${p}" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="${lvl === 5 ? 2 : 1}" />`;
+      }
+
+      keys.forEach((k, i) => {
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        out += `<line x1="${cx}" y1="${cy}" x2="${cx + maxR * Math.cos(ang)}" y2="${cy + maxR * Math.sin(ang)}" stroke="rgba(255,255,255,0.2)" />`;
+        const lx = cx + (maxR + 30) * Math.cos(ang);
+        const ly = cy + (maxR + 25) * Math.sin(ang);
+        out += `<text x="${lx}" y="${ly}" text-anchor="middle" fill="#fff" font-family="Libre Franklin, sans-serif" font-weight="900" font-size="9.5">${STAT_META[k].label}</text>`;
+        out += `<text x="${lx}" y="${ly + 12}" text-anchor="middle" fill="var(--accent-2)" font-family="Arsenal, sans-serif" font-weight="700" font-style="italic" font-size="11">${STAT_META[k].ranks[ranks[i] - 1]} (${ranks[i]})</text>`;
+      });
+
+      const dataPts = keys.map((k, i) => {
+        const r = Math.max(16, (maxR * ranks[i]) / 5);
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        return `${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`;
+      }).join(' ');
+      out += `<polygon points="${dataPts}" fill="var(--accent)" fill-opacity="0.45" stroke="var(--accent-2)" stroke-width="2.5" />`;
+
+      keys.forEach((k, i) => {
+        const r = Math.max(16, (maxR * ranks[i]) / 5);
+        const ang = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        out += `<circle cx="${cx + r * Math.cos(ang)}" cy="${cy + r * Math.sin(ang)}" r="4.5" fill="#fff" stroke="var(--accent)" stroke-width="2" />`;
+      });
+      document.getElementById('radarSvg').innerHTML = out;
+
+      document.getElementById('statDetails').innerHTML = keys.map((k, i) => {
+        const r = ranks[i], meta = STAT_META[k];
+        return `
+          <div class="stat-card">
+            <div class="row-between">
+              <span style="font-family:var(--font-hud);font-weight:900;font-size:12.5px;">${meta.label} — Rank ${r}</span>
+              <span class="stat-rank-name">${meta.ranks[r - 1]}</span>
+            </div>
+            ${renderStarRow(r, 5, 'stat-stars')}
+            <div class="p5-text" style="font-size:12.5px;color:var(--muted);margin-top:3px;">
+              Skor: ${pts[k]} pts • Next: ${r < 5 ? meta.ranks[r] : 'MAX RANK'} • ${meta.hint}
+            </div>
+          </div>`;
+      }).join('');
+
+      const mList = document.getElementById('mediaList');
+      mList.innerHTML = '';
+      MEDIA_ITEMS.forEach(it => {
+        const done = !!state.mediaChecks[it.id];
+        const el = document.createElement('div');
+        el.className = 'task-item' + (done ? ' done' : '');
+        el.innerHTML = `<div class="task-check">${done ? '✔' : ''}</div><div class="task-body"><div class="task-title">${it.title}</div><div class="task-meta"><span class="stat-tag">+${it.pts} ${it.stat.toUpperCase()}</span></div></div>${done ? '<div class="clear-stamp">CLEAR!</div>' : ''}`;
+        el.onclick = () => {
+          const prevPts = calcStats();
+          state.mediaChecks[it.id] = !done; saveState();
+          if (!done) checkStatRankUp(prevPts);
+          renderStats();
+        };
+        mList.appendChild(el);
+      });
+    }
+
+    // === CONFIDANTS (23 ARCANA) ===
+    let editingConfId = null;
+    let draftAvatar = '';
+
+    function refreshModalPortraitPreview() {
+      const previewConf = {
+        id: editingConfId || 'preview',
+        name: document.getElementById('confNameInput').value.trim() || 'Preview',
+        arcana: document.getElementById('confArcanaInput').value || ARCANAS[0],
+        style: document.getElementById('confStyleInput').value || 'auto',
+        rank: parseInt(document.getElementById('confRankInput').value, 10) || 1,
+        customAvatar: draftAvatar
+      };
+      document.getElementById('confPortraitPreview').innerHTML = renderAnimePortrait(previewConf);
+    }
+
+    function renderConfidants() {
+      const container = document.getElementById('confidantList');
+      const totalEl = document.getElementById('confTotalCount');
+      if (totalEl) totalEl.textContent = (state.confidants || []).length;
+      if (!state.confidants || !state.confidants.length) {
+        container.innerHTML = '<div class="p5-text" style="color:var(--muted);text-align:center;padding:18px 0;">Belum ada Confidant. Tekan <b>+ TAMBAH</b>.</div>';
+        return;
+      }
+      container.innerHTML = '';
+      state.confidants.forEach(cf => {
+        const r = Math.min(10, Math.max(1, Number(cf.rank) || 1));
+        const card = document.createElement('div');
+        card.className = 'conf-card';
+        card.innerHTML = `
+          <div class="conf-portrait-box">
+            ${renderAnimePortrait(cf)}
+            <div class="conf-portrait-tag">${cf.customAvatar ? 'CUSTOM' : resolveAnimeStyle(cf).toUpperCase()}</div>
+          </div>
+          <div class="conf-main">
+            <div class="conf-header">
+              <div><div class="conf-arcana">${cf.arcana}</div><div class="conf-name">${cf.name}</div></div>
+              <div class="conf-rank-badge">${r === 10 ? 'RANK MAX' : 'RANK ' + r}</div>
+            </div>
+            ${renderStarRow(r, 10, 'conf-stars')}
+            <div class="conf-bg-box">
+              <span><b class="conf-bg-label">BACKGROUND</b><br/>${cf.bg || 'Belum ada deskripsi latar belakang.'}</span>
+            </div>
+            <div class="conf-note">${cf.note || 'Belum ada catatan.'}</div>
+            <div class="conf-actions">
+              <button class="btn" data-act="up" type="button">+1 RANK</button>
+              <button class="btn btn-dark" data-act="down" type="button">-1</button>
+              <button class="btn btn-dark" data-act="edit" type="button">EDIT</button>
+              <button class="btn btn-dark" data-act="del" type="button">HAPUS</button>
+            </div>
+          </div>`;
+        card.querySelector('[data-act="up"]').onclick = () => {
+          if (cf.rank >= 10) return showToast(`${cf.name} sudah RANK MAX!`);
+          const oldRank = cf.rank;
+          cf.rank = Math.min(10, cf.rank + 1); saveState();
+          showRankUpOverlay({
+            headline: cf.rank === 10 ? 'RANK MAX!' : 'RANK UP!',
+            arcana: cf.arcana,
+            name: cf.name,
+            sub: `RANK ${oldRank} → RANK ${cf.rank}`,
+            filled: cf.rank,
+            total: 10,
+            oldFilled: oldRank
+          });
+          renderConfidants(); renderHangoutSlot();
+        };
+        card.querySelector('[data-act="down"]').onclick = () => {
+          if (cf.rank <= 1) return;
+          cf.rank = Math.max(1, cf.rank - 1); saveState();
+          renderConfidants(); renderHangoutSlot();
+        };
+        card.querySelector('[data-act="edit"]').onclick = () => openConfModal(cf);
+        card.querySelector('[data-act="del"]').onclick = () => {
+          state.confidants = state.confidants.filter(x => x.id !== cf.id); saveState();
+          renderConfidants(); renderHangoutSlot();
+          showToast(`${cf.name} dihapus.`);
+        };
+        container.appendChild(card);
+      });
+    }
+
+    function openConfModal(cf = null) {
+      editingConfId = cf ? cf.id : null;
+      draftAvatar = cf ? (cf.customAvatar || '') : '';
+      document.getElementById('confModalTitle').textContent = cf ? 'EDIT CONFIDANT' : 'TAMBAH CONFIDANT';
+      document.getElementById('confNameInput').value = cf ? cf.name : '';
+      document.getElementById('confArcanaInput').value = cf ? cf.arcana : ARCANAS[0];
+      document.getElementById('confStyleInput').value = cf ? (cf.style || 'auto') : 'auto';
+      document.getElementById('confRankInput').value = cf ? cf.rank : 1;
+      document.getElementById('confBgInput').value = cf ? (cf.bg || '') : '';
+      document.getElementById('confNoteInput').value = cf ? (cf.note || '') : '';
+      document.getElementById('confAvatarInput').value = '';
+      refreshModalPortraitPreview();
+      document.getElementById('confModal').classList.remove('hidden');
+    }
+    function closeConfModal() { document.getElementById('confModal').classList.add('hidden'); editingConfId = null; draftAvatar = ''; }
+
+    function renderAlarms() {
+      const container = document.getElementById('alarmList');
+      container.innerHTML = '';
+      state.alarms.forEach((a, idx) => {
+        const el = document.createElement('div');
+        el.className = 'task-item' + (a.on ? '' : ' done');
+        el.innerHTML = `<div class="task-check">${a.on ? '🔔' : ''}</div><div class="task-body"><div class="task-title">${a.time} — ${a.label}</div><div class="task-meta">${a.on ? 'AKTIF' : 'NONAKTIF'}</div></div><button class="btn btn-dark" style="padding:4px 7px;font-size:10px;" data-del="${idx}" type="button">HAPUS</button>`;
+        el.onclick = (e) => {
+          if (e.target.dataset.del !== undefined) { state.alarms.splice(idx, 1); saveState(); renderAlarms(); return; }
+          a.on = !a.on; saveState(); renderAlarms();
+        };
+        container.appendChild(el);
+      });
+    }
+
+    // === 3-MINUTE STANDING STRETCHING TIMER ===
+    let timerSec = 180, timerHandle = null;
+    const STEPS = ['1. Leher & Bahu (45 dtk)', '2. Buka Dada / Chest Opener (45 dtk)', '3. Bungkuk Santai / Ragdoll Hang (45 dtk)', '4. Putar Pinggang & Pangkal Paha (45 dtk)'];
+    function drawTimer() {
+      document.getElementById('timerDisplay').textContent = `${String(Math.floor(timerSec / 60)).padStart(2, '0')}:${String(timerSec % 60).padStart(2, '0')}`;
+      document.getElementById('timerStep').textContent = timerSec === 0 ? 'SELESAI! Langsung mandi.' : STEPS[Math.min(3, Math.floor((180 - timerSec) / 45))];
+    }
+
+    // === EVENT LISTENERS ===
+    document.getElementById('boot-start-btn').onclick = () => {
+      playChime('confirm'); startBGM();
+      const overlay = document.getElementById('boot-overlay');
+      overlay.classList.add('slash-out');
+      setTimeout(() => { overlay.style.display = 'none'; }, 550);
+    };
+    document.getElementById('bgmPlayBtn').onclick = () => bgmPlaying ? stopBGM() : startBGM();
+    document.getElementById('rainToggleBtn').onclick = () => {
+      state.rainOn = !state.rainOn;
+      if (state.rainOn && bgmPlaying) startRainAmbience();
+      updateRainGain(); saveState();
+    };
+    document.getElementById('bgmMuteBtn').onclick = () => {
+      bgmMuted = !bgmMuted;
+      if (masterGain) masterGain.gain.value = bgmMuted ? 0 : (state.bgmVol ?? 0.35);
+      localAudioEl.volume = bgmMuted ? 0 : (state.bgmVol ?? 0.35);
+      updateRainGain();
+      const btn = document.getElementById('bgmMuteBtn');
+      btn.textContent = bgmMuted ? '🔇' : '🔊';
+      btn.classList.toggle('muted', bgmMuted);
+    };
+    document.getElementById('bgmTrackSelect').onchange = () => { if (bgmPlaying) startBGM(); };
+    document.getElementById('mp3UploadInput').onchange = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      if (localMp3Url) URL.revokeObjectURL(localMp3Url);
+      localMp3Url = URL.createObjectURL(file); localAudioEl.src = localMp3Url;
+      const opt = document.getElementById('localMp3Opt');
+      opt.disabled = false; opt.textContent = `MP3: ${file.name.slice(0, 18)}`;
+      document.getElementById('bgmTrackSelect').value = 'local';
+      startBGM(); showToast(`Memutar MP3 lokal: ${file.name}`);
+    };
+    document.getElementById('bgmVol').oninput = (e) => {
+      state.bgmVol = parseFloat(e.target.value);
+      if (masterGain && !bgmMuted) masterGain.gain.value = state.bgmVol;
+      if (!bgmMuted) localAudioEl.volume = state.bgmVol;
+      saveState();
+    };
+    document.getElementById('weatherBtn').onclick = () => { state.weatherIdx = (state.weatherIdx + 1) % WEATHERS.length; saveState(); updateHUD(); };
+    document.querySelectorAll('.skin-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.theme = btn.dataset.skin;
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.querySelectorAll('.skin-btn').forEach(b => b.classList.toggle('active', b === btn));
+        saveState();
+      };
+    });
+    document.querySelectorAll('.route-btn').forEach(btn => {
+      btn.onclick = () => { state.routes[state.selectedDate] = btn.dataset.route; saveState(); renderToday(); };
+    });
+    document.getElementById('datePicker').onchange = (e) => { if (e.target.value) { state.selectedDate = e.target.value; saveState(); renderToday(); } };
+
+    document.getElementById('hangoutCheckBtn').onclick = () => {
+      const confId = document.getElementById('hangoutSelect').value;
+      const cf = (state.confidants || []).find(c => c.id === confId);
+      if (!cf) return;
+      const curLog = state.hangoutLogs[state.selectedDate];
+      if (curLog && curLog.done && curLog.confId === confId) {
+        state.hangoutLogs[state.selectedDate] = { confId, done: false };
+        saveState(); renderHangoutSlot();
+        showToast('Slot Hangout dibatalkan.');
+        return;
+      }
+      const oldRank = Math.min(10, Math.max(1, Number(cf.rank) || 1));
+      cf.rank = Math.min(10, oldRank + 1);
+      state.hangoutLogs[state.selectedDate] = { confId, done: true };
+      saveState();
+      renderHangoutSlot(); renderConfidants();
+      showRankUpOverlay({
+        headline: cf.rank === 10 ? 'RANK MAX!' : 'RANK UP!',
+        arcana: cf.arcana,
+        name: cf.name,
+        sub: `RANK ${oldRank} → RANK ${cf.rank}`,
+        filled: cf.rank,
+        total: 10,
+        oldFilled: oldRank
+      });
+    };
+
+    document.getElementById('addTaskBtn').onclick = () => {
+      const inp = document.getElementById('customTaskInput'), txt = inp.value.trim(); if (!txt) return;
+      if (!state.customTasks[state.selectedDate]) state.customTasks[state.selectedDate] = [];
+      state.customTasks[state.selectedDate].push({ id: 'c-' + Date.now(), title: txt, slot: 'CUSTOM', stat: 'proficiency', pts: 5 });
+      inp.value = ''; saveState(); renderToday();
+    };
+    document.querySelectorAll('.chip-row').forEach(row => {
+      const group = row.dataset.filterGroup;
+      row.querySelectorAll('.chip').forEach(ch => {
+        ch.onclick = () => {
+          row.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          ch.classList.add('active'); filters[group] = ch.dataset.filter;
+          if (group === 'des') renderMonthList('desList', DES_ITEMS, 'desChecks', filters.des);
+          else renderMonthList('janList', JAN_ITEMS, 'janChecks', filters.jan);
+        };
+      });
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+        ['today', 'des', 'jan', 'stats', 'confidant', 'alarm'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target));
+        if (target === 'stats') renderStats();
+        if (target === 'confidant') renderConfidants();
+        if (target === 'today') renderToday();
+      };
+    });
+
+    // Confidant Modal Events
+    document.getElementById('addConfBtn').onclick = () => openConfModal(null);
+    document.getElementById('confModalClose').onclick = closeConfModal;
+    document.getElementById('confCancelBtn').onclick = closeConfModal;
+    ['confNameInput', 'confArcanaInput', 'confStyleInput', 'confRankInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', refreshModalPortraitPreview);
+      document.getElementById(id).addEventListener('change', refreshModalPortraitPreview);
+    });
+    document.getElementById('confAvatarInput').onchange = (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSide = 200;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          draftAvatar = canvas.toDataURL('image/jpeg', 0.8);
+          refreshModalPortraitPreview();
+          showToast('Foto portrait siap disimpan!');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    };
+    document.getElementById('confResetAvatarBtn').onclick = () => {
+      draftAvatar = ''; document.getElementById('confAvatarInput').value = '';
+      refreshModalPortraitPreview(); showToast('Kembali ke portrait anime SVG.');
+    };
+    document.getElementById('confSaveBtn').onclick = () => {
+      const name = document.getElementById('confNameInput').value.trim();
+      const arcana = document.getElementById('confArcanaInput').value;
+      const style = document.getElementById('confStyleInput').value;
+      const rank = Math.min(10, Math.max(1, parseInt(document.getElementById('confRankInput').value, 10) || 1));
+      const bg = document.getElementById('confBgInput').value.trim();
+      const note = document.getElementById('confNoteInput').value.trim();
+      if (!name) return showToast('Nama Confidant wajib diisi!');
+      if (!state.confidants) state.confidants = [];
+      if (editingConfId) {
+        const t = state.confidants.find(x => x.id === editingConfId);
+        if (t) { t.name = name; t.arcana = arcana; t.style = style; t.rank = rank; t.bg = bg; t.note = note; t.customAvatar = draftAvatar; }
+        showToast(`${name} diperbarui!`);
+      } else {
+        state.confidants.push({ id: 'cf-' + Date.now(), name, arcana, style, rank, bg, note, customAvatar: draftAvatar });
+        playChime('confirm'); showToast(`NEW CONFIDANT: ${name}!`);
+      }
+      saveState(); closeConfModal(); renderConfidants(); renderHangoutSlot();
+    };
+
+    document.getElementById('timerStart').onclick = () => {
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; document.getElementById('timerStart').textContent = 'LANJUT'; return; }
+      document.getElementById('timerStart').textContent = 'JEDA';
+      timerHandle = setInterval(() => {
+        if (timerSec <= 0) { clearInterval(timerHandle); timerHandle = null; document.getElementById('timerStart').textContent = 'MULAI'; playChime('confirm'); showToast('STRETCHING SELESAI!'); return; }
+        timerSec--; if (timerSec > 0 && timerSec % 45 === 0) playChime('stat'); drawTimer();
+      }, 1000);
+    };
+    document.getElementById('timerReset').onclick = () => { clearInterval(timerHandle); timerHandle = null; timerSec = 180; document.getElementById('timerStart').textContent = 'MULAI'; drawTimer(); };
+    document.getElementById('testAlarmBtn').onclick = () => { playChime('confirm'); showToast('🔔 TES ALARM PERSONA 5R!'); };
+    document.getElementById('testRankUpBtn').onclick = () => {
+      showRankUpOverlay({
+        headline: 'LEVEL UP!',
+        arcana: 'SOCIAL STAT',
+        name: 'GUTS / COURAGE',
+        sub: 'TIMID → BOLD (RANK 2)',
+        filled: 2,
+        total: 5,
+        oldFilled: 1
+      });
+    };
+    document.getElementById('notifPermBtn').onclick = async () => {
+      if (!('Notification' in window)) return showToast('Browser tidak mendukung notifikasi');
+      const p = await Notification.requestPermission();
+      showToast(p === 'granted' ? 'Notifikasi browser AKTIF!' : 'Izin notifikasi ditolak');
+    };
+    document.getElementById('addAlarmBtn').onclick = () => {
+      const t = document.getElementById('alarmTime').value, l = document.getElementById('alarmLabel').value.trim();
+      if (!t || !l) return;
+      state.alarms.push({ id: 'al-' + Date.now(), time: t, label: l, on: true });
+      document.getElementById('alarmLabel').value = ''; saveState(); renderAlarms();
+    };
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'persona-walkthrough-backup.json'; a.click();
+      URL.revokeObjectURL(url); showToast('BACKUP JSON TERSIMPAN!');
+    };
+    document.getElementById('importInput').onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { state = { ...defaultState(), ...JSON.parse(r.result) }; saveState(); init(); showToast('BACKUP BERHASIL DIIMPOR!'); }
+        catch { showToast('File JSON tidak valid'); }
+      };
+      r.readAsText(f);
+    };
+    document.getElementById('resetAllBtn').onclick = () => {
+      localStorage.removeItem(STORAGE_KEY); state = defaultState(); init(); showToast('Semua progres & 23 Confidant direset.');
+    };
+
+    function init() {
+      document.documentElement.setAttribute('data-theme', state.theme || 'p5r');
+      document.querySelectorAll('.skin-btn').forEach(b => b.classList.toggle('active', b.dataset.skin === state.theme));
+      document.getElementById('bgmVol').value = state.bgmVol ?? 0.35;
+      document.getElementById('confArcanaInput').innerHTML = ARCANAS.map(a => `<option value="${a}">${a}</option>`).join('');
+      updateRainGain(); updateHUD(); renderToday();
+      renderMonthList('desList', DES_ITEMS, 'desChecks', filters.des);
+      renderMonthList('janList', JAN_ITEMS, 'janChecks', filters.jan);
+      renderConfidants(); renderStats(); renderAlarms(); drawTimer();
+    }
+
+    init();
+    setInterval(updateHUD, 1000);
+  </script>
+</body>
+</html>

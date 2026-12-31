@@ -1,0 +1,25 @@
+{
+  "name": "Protagonist Walkthrough P5R",
+  "short_name": "P5R Walk",
+  "description": "Jadwal harian, Pentagon Social Stats, dan 23 Confidant bergaya Persona 5 Royal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0d",
+  "theme_color": "#e60012",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
