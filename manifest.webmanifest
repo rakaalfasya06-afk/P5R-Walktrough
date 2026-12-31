@@ -1,6 +1,6 @@
 {
   "name": "Protagonist Walkthrough: Des 2026 - Jan 2027 (Persona 5 Royal Edition)",
-  "short_name": "DailyQuest",
+  "short_name": "Phantom Walk",
   "description": "Jadwal harian, Pentagon Social Stats, dan 23 Confidant bergaya Persona 5 Royal (Des 2026 - Jan 2027).",
   "start_url": "./",
   "scope": "./",
@@ -8,6 +8,7 @@
   "orientation": "portrait",
   "background_color": "#0b0b0d",
   "theme_color": "#e60012",
+  "lang": "id",
   "icons": [
     {
       "src": "./icon-192.png",
